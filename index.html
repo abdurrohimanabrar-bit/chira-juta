@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHIRA JUTA | Step Boldly — Official Footwear Store Bangladesh</title>
+  <meta name="description" content="CHIRA JUTA — Bangladesh's boldest footwear brand. Shop Sneakers, Leather Formals, Sandals, Kids & Streetwear online with nationwide delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- TOP UTILITY & ANNOUNCEMENT BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-promo">
+        <span class="badge-pill">BD FREE DELIVERY</span>
+        <span>Free Nationwide Delivery on orders over <strong>৳2,500</strong> &bull; Use code <strong>CHIRA10</strong> for 10% OFF</span>
+      </div>
+      <div class="top-links">
+        <button type="button" class="top-link-btn" id="openStoreLocatorBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Store Locator
+        </button>
+        <span class="divider">|</span>
+        <button type="button" class="top-link-btn" id="openTrackOrderBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Track Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY MAIN HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <!-- BRAND LOGO -->
+      <a href="#top" class="brand-logo" id="brandHomeBtn" aria-label="CHIRA JUTA Home">
+        <svg class="brand-emblem" width="38" height="38" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="44" height="44" rx="8" fill="#111111"/>
+          <path d="M8 28.5C11.5 23 17 21 23 22.5L26 17L35.5 21.5C37 22.2 37.5 24 36.8 25.5L34.5 30H8V28.5Z" fill="#FFFFFF"/>
+          <path d="M21 15L24.5 24L19.5 26.5L23.5 33.5" stroke="#D9232E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="8" y="31.5" width="27" height="2.8" rx="1.4" fill="#D9232E"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">CHIRA <span class="accent">JUTA</span></span>
+          <span class="brand-tag">DHAKA &bull; EST. 2026</span>
+        </div>
+      </a>
+
+      <!-- PRIMARY NAV -->
+      <nav class="main-nav" id="mainNav" aria-label="Primary Categories">
+        <button type="button" class="nav-link active" data-filter-type="category" data-filter-value="All">All</button>
+        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Men">Men</button>
+        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Women">Women</button>
+        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Kids">Kids</button>
+        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Sneakers">Sneakers</button>
+        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Formal">Formal</button>
+        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Sandals">Sandals</button>
+        <button type="button" class="nav-link nav-sale" data-filter-type="category" data-filter-value="Sale">Sale</button>
+      </nav>
+
+      <!-- SEARCH & ACTION ICONS -->
+      <div class="header-actions">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Search shoes, TALI, leather..." aria-label="Search products" />
+        </div>
+
+        <button type="button" class="icon-action-btn" id="openWishlistBtn" aria-label="Wishlist">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="count-badge" id="wishlistCount">0</span>
+        </button>
+
+        <button type="button" class="icon-action-btn" id="openCartBtn" aria-label="Shopping Bag">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="count-badge accent-bg" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO CAROUSEL -->
+  <section class="hero-section" id="top">
+    <div class="hero-slider" id="heroSlider">
+      <!-- Slide 1 -->
+      <div class="hero-slide active" style="--slide-bg: linear-gradient(125deg, #111111 0%, #1E1E1E 58%, #3B0D11 100%);">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-kicker">NEW ARRIVAL &bull; DHAKA STREET EDITION</span>
+            <h1>BUILT FOR STREETS THAT NEVER SLOW DOWN.</h1>
+            <p>High-grip vulcanized soles, breathable ripstop uppers, and unapologetic Bangladeshi street attitude. Engineered for rain, rush hour, and late-night adda.</p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-primary" data-hero-filter="Sneakers">Shop FATAK Sneakers</button>
+              <button type="button" class="btn btn-outline-light" data-hero-filter="All">Explore Full Catalog</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card-art">
+              <span class="art-tag">FATAK PRO HIGH-TOP &bull; ৳3,490</span>
+              <svg viewBox="0 0 420 260" class="hero-shoe-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="soleGrad1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="100%" stop-color="#E2E2E2"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="215" cy="222" rx="165" ry="16" fill="rgba(0,0,0,0.45)"/>
+                <path d="M62 178 C80 120, 145 92, 205 106 L248 64 L344 102 C364 112, 372 142, 362 178 Z" fill="#D9232E"/>
+                <path d="M120 178 C142 132, 198 118, 255 130 L328 118 L355 178 Z" fill="#181818"/>
+                <path d="M185 110 L212 162 L176 172" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <rect x="56" y="176" width="312" height="24" rx="10" fill="url(#soleGrad1)"/>
+                <path d="M72 200 H352" stroke="#D9232E" stroke-width="4" stroke-dasharray="14 8"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide" style="--slide-bg: linear-gradient(125deg, #241914 0%, #141110 65%, #2D1E17 100%);">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-kicker">CHIRA LUXE &bull; FULL-GRAIN LEATHER</span>
+            <h1>BOARDROOM SHARP. WEDDING READY.</h1>
+            <p>Hand-burnished Bangladeshi crust leather oxfords, monk straps, and cushioned loafers crafted for 12-hour comfort from Motijheel to Gulshan.</p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-primary" data-hero-filter="Formal">Shop CHIRA LUXE</button>
+              <button type="button" class="btn btn-outline-light" data-hero-filter="Men">Men's Collection</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card-art">
+              <span class="art-tag">GULSHAN OXFORD DERBY &bull; ৳5,890</span>
+              <svg viewBox="0 0 420 260" class="hero-shoe-svg" aria-hidden="true">
+                <ellipse cx="215" cy="222" rx="165" ry="15" fill="rgba(0,0,0,0.45)"/>
+                <path d="M58 176 C75 134, 155 120, 222 126 L262 88 L350 118 C366 128, 370 156, 360 176 Z" fill="#7C3F23"/>
+                <path d="M145 125 L230 148 L266 96" stroke="#C67D53" stroke-width="4" fill="none"/>
+                <path d="M56 176 H364 L356 196 H148 L142 204 H62 Z" fill="#1A120E"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide" style="--slide-bg: linear-gradient(125deg, #0E2229 0%, #111111 60%, #1F2E35 100%);">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-kicker">EVERYDAY VALUE &bull; STARTING AT ৳1,290</span>
+            <h1>LIGHT ON FEET. LIGHTER ON WALLET.</h1>
+            <p>Discover TALI daily canvas and DOUR featherweight runners—designed for university commutes, morning walks, and effortless everyday style.</p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-primary" data-hero-filter="Sale">Shop Hot Deals</button>
+              <button type="button" class="btn btn-outline-light" data-hero-filter="Sandals">Sandals &amp; Slides</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card-art">
+              <span class="art-tag">DOUR NITRO RUNNER &bull; ৳2,690</span>
+              <svg viewBox="0 0 420 260" class="hero-shoe-svg" aria-hidden="true">
+                <ellipse cx="215" cy="222" rx="165" ry="15" fill="rgba(0,0,0,0.45)"/>
+                <path d="M64 176 C90 126, 165 108, 225 114 L268 78 L352 115 C366 126, 368 152, 356 176 Z" fill="#00A896"/>
+                <path d="M110 152 Q210 130 338 155" stroke="#FFFFFF" stroke-width="6" fill="none"/>
+                <path d="M52 176 Q210 168 368 182 L356 204 Q205 194 58 198 Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="slider-arrow prev" id="heroPrev" aria-label="Previous Slide">&#10094;</button>
+      <button type="button" class="slider-arrow next" id="heroNext" aria-label="Next Slide">&#10095;</button>
+      <div class="slider-dots" id="heroDots">
+        <button type="button" class="dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
+        <button type="button" class="dot" data-slide="2" aria-label="Slide 3"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISUAL CATEGORY STRIP -->
+  <section class="category-strip-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow">SHOP BY CATEGORY</span>
+          <h2>Find Your Stride</h2>
+        </div>
+        <button type="button" class="text-reset-btn" id="resetAllFiltersBtn">View All 12 Styles &rarr;</button>
+      </div>
+
+      <div class="category-strip-grid">
+        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Men">
+          <div class="cat-icon">👟</div>
+          <span class="cat-title">Men</span>
+          <span class="cat-sub">Sneakers &amp; Formals</span>
+        </button>
+        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Women">
+          <div class="cat-icon">👠</div>
+          <span class="cat-title">Women</span>
+          <span class="cat-sub">Flats, Heels &amp; Kicks</span>
+        </button>
+        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Kids">
+          <div class="cat-icon">⚡</div>
+          <span class="cat-title">Kids</span>
+          <span class="cat-sub">School &amp; Play</span>
+        </button>
+        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Sneakers">
+          <div class="cat-icon">🔥</div>
+          <span class="cat-title">Sneakers</span>
+          <span class="cat-sub">Street &amp; High-Tops</span>
+        </button>
+        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Formal">
+          <div class="cat-icon">👞</div>
+          <span class="cat-title">Leather Formal</span>
+          <span class="cat-sub">Full-Grain Craft</span>
+        </button>
+        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Sandals">
+          <div class="cat-icon">🩴</div>
+          <span class="cat-title">Sandals &amp; Slides</span>
+          <span class="cat-sub">Monsoon &amp; Daily</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 SIGNATURE SUB-BRANDS SHOWCASE (APEX STYLE) -->
+  <section class="subbrands-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow">OUR HOUSE LABELS</span>
+          <h2>Four Signature Sub-Brands</h2>
+        </div>
+        <span class="muted-note">Click any label to filter catalog</span>
+      </div>
+
+      <div class="subbrands-grid">
+        <button type="button" class="subbrand-card" data-filter-type="brand" data-filter-value="TALI">
+          <div class="sb-badge">DAILY CASUALS</div>
+          <h3>TALI</h3>
+          <p>Rugged canvas low-tops &amp; breathable campus essentials built for daily grind.</p>
+          <span class="sb-cta">Explore TALI &rarr;</span>
+        </button>
+
+        <button type="button" class="subbrand-card" data-filter-type="brand" data-filter-value="FATAK">
+          <div class="sb-badge red">STREETWEAR</div>
+          <h3>FATAK</h3>
+          <p>Bold chunky silhouettes, contrast stitching &amp; limited-drop Dhaka street heat.</p>
+          <span class="sb-cta">Explore FATAK &rarr;</span>
+        </button>
+
+        <button type="button" class="subbrand-card" data-filter-type="brand" data-filter-value="DOUR">
+          <div class="sb-badge">ATHLEISURE</div>
+          <h3>DOUR</h3>
+          <p>Featherweight EVA foam runners &amp; high-rebound trainers for non-stop motion.</p>
+          <span class="sb-cta">Explore DOUR &rarr;</span>
+        </button>
+
+        <button type="button" class="subbrand-card" data-filter-type="brand" data-filter-value="CHIRA LUXE">
+          <div class="sb-badge gold">HERITAGE LEATHER</div>
+          <h3>CHIRA LUXE</h3>
+          <p>Hand-finished full-grain leather oxfords, loafers &amp; festive dress footwear.</p>
+          <span class="sb-cta">Explore LUXE &rarr;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT CATALOG SECTION -->
+  <section class="catalog-section" id="catalogSection">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div>
+          <span class="eyebrow" id="activeFilterLabel">SHOWING: ALL FOOTWEAR</span>
+          <h2 id="catalogHeading">Featured Collection</h2>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="filter-pills" id="quickFilterPills">
+            <button type="button" class="pill active" data-filter-type="category" data-filter-value="All">All</button>
+            <button type="button" class="pill" data-filter-type="brand" data-filter-value="TALI">TALI</button>
+            <button type="button" class="pill" data-filter-type="brand" data-filter-value="FATAK">FATAK</button>
+            <button type="button" class="pill" data-filter-type="brand" data-filter-value="DOUR">DOUR</button>
+            <button type="button" class="pill" data-filter-type="brand" data-filter-value="CHIRA LUXE">CHIRA LUXE</button>
+            <button type="button" class="pill sale-pill" data-filter-type="category" data-filter-value="Sale">On Sale</button>
+          </div>
+
+          <select id="sortSelect" class="sort-select" aria-label="Sort Products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Populated dynamically by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST & SERVICE STRIP -->
+  <section class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <strong>Nationwide Delivery</strong>
+        <span>24–48h in Dhaka &bull; 2–4 days across 64 districts</span>
+      </div>
+      <div class="trust-item">
+        <strong>7-Day Easy Size Exchange</strong>
+        <span>Free size swap at any CHIRA JUTA flagship store</span>
+      </div>
+      <div class="trust-item">
+        <strong>100% Authentic Craft</strong>
+        <span>6-month sole &amp; stitching warranty on all pairs</span>
+      </div>
+      <div class="trust-item">
+        <strong>Flexible BD Payments</strong>
+        <span>Cash on Delivery, bKash, Nagad &amp; Cards</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-text">
+          <span class="brand-name" style="color:#fff;">CHIRA <span class="accent">JUTA</span></span>
+        </div>
+        <p>Born in Dhaka. Crafted for every walk of life—from rain-slicked alleyways to boardroom floors. Because even a torn sole tells a story worth wearing.</p>
+        <p class="footer-hotline">Customer Care: <strong>+880 9613-244725</strong> (10 AM – 10 PM)</p>
+      </div>
+
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#catalogSection" data-footer-cat="Men">Men's Footwear</a></li>
+          <li><a href="#catalogSection" data-footer-cat="Women">Women's Footwear</a></li>
+          <li><a href="#catalogSection" data-footer-cat="Kids">Kids' Collection</a></li>
+          <li><a href="#catalogSection" data-footer-cat="Sneakers">Street Sneakers</a></li>
+          <li><a href="#catalogSection" data-footer-cat="Formal">CHIRA LUXE Leather</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Customer Service</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" id="footerTrackBtn">Track Your Order</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerStoreBtn">Find a Store (5 Outlets)</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerSizeGuideBtn">EU / BD Size Guide</button></li>
+          <li><span>7-Day Return &amp; Exchange Policy</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>We Accept</h4>
+        <div class="payment-badges">
+          <span class="pay-tag bkash">bKash</span>
+          <span class="pay-tag nagad">Nagad</span>
+          <span class="pay-tag cod">Cash on Delivery</span>
+          <span class="pay-tag card">VISA / Mastercard</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 CHIRA JUTA Footwear Ltd. All rights reserved.</span>
+        <span>Designed &amp; Engineered in Bangladesh</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="quickViewModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" id="closeQuickViewBtn" aria-label="Close">&times;</button>
+      <div class="qv-grid" id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- STORE LOCATOR MODAL -->
+  <div class="modal-backdrop" id="storeLocatorModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeStoreLocatorBtn" aria-label="Close">&times;</button>
+      <span class="eyebrow">FLAGSHIP OUTLETS</span>
+      <h3>CHIRA JUTA Store Locator</h3>
+      <p class="modal-sub">Visit any experience center for free foot sizing and instant exchanges.</p>
+      <div class="store-list" id="storeList"></div>
+    </div>
+  </div>
+
+  <!-- TRACK ORDER MODAL -->
+  <div class="modal-backdrop" id="trackOrderModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeTrackOrderBtn" aria-label="Close">&times;</button>
+      <span class="eyebrow">LIVE PARCEL STATUS</span>
+      <h3>Track Your CHIRA JUTA Order</h3>
+      <p class="modal-sub">Enter your Order ID (try demo ID: <strong>CJ-2026-884</strong> or an order you just placed).</p>
+      <form id="trackOrderForm" class="track-form">
+        <input type="text" id="trackOrderInput" placeholder="e.g., CJ-2026-884" value="CJ-2026-884" required />
+        <button type="submit" class="btn btn-primary">Track</button>
+      </form>
+      <div id="trackOrderResult" class="track-result"></div>
+    </div>
+  </div>
+
+  <!-- WISHLIST DRAWER -->
+  <div class="drawer-backdrop" id="wishlistDrawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Saved Wishlist (<span id="drawerWishlistCount">0</span>)</h3>
+        <button type="button" class="modal-close static" id="closeWishlistBtn">&times;</button>
+      </div>
+      <div class="drawer-body" id="wishlistItemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- SHOPPING BAG & CHECKOUT DRAWER -->
+  <div class="drawer-backdrop" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-panel wide">
+      <div class="drawer-header">
+        <h3>Shopping Bag (<span id="drawerCartCount">0</span>)</h3>
+        <button type="button" class="modal-close static" id="closeCartBtn">&times;</button>
+      </div>
+
+      <!-- Free Delivery Progress -->
+      <div class="shipping-progress-box">
+        <p id="shippingProgressText">Add <strong>৳2,500</strong> more for <strong>FREE Nationwide Delivery!</strong></p>
+        <div class="progress-track">
+          <div class="progress-fill" id="shippingProgressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="cartDrawerBody">
+        <div id="cartItemsList"></div>
+
+        <!-- Promo & Summary -->
+        <div class="cart-summary-box" id="cartSummaryBox">
+          <div class="promo-row">
+            <input type="text" id="promoCodeInput" placeholder="Promo code (try CHIRA10)" />
+            <button type="button" class="btn btn-dark-sm" id="applyPromoBtn">Apply</button>
+          </div>
+          <p class="promo-msg" id="promoMessage"></p>
+
+          <div class="summary-line"><span>Subtotal</span><strong id="summarySubtotal">৳0</strong></div>
+          <div class="summary-line"><span>Promo Discount</span><strong id="summaryDiscount" class="text-green">-৳0</strong></div>
+          <div class="summary-line"><span>Delivery Charge</span><strong id="summaryShipping">৳70</strong></div>
+          <div class="summary-line total"><span>Total Payable</span><strong id="summaryTotal">৳0</strong></div>
+
+          <button type="button" class="btn btn-primary btn-block" id="proceedCheckoutBtn">Proceed to BD Checkout</button>
+        </div>
+
+        <!-- Checkout Form (hidden until clicked) -->
+        <form id="bdCheckoutForm" class="checkout-form hidden">
+          <div class="checkout-top">
+            <button type="button" class="back-to-bag-btn" id="backToBagBtn">&larr; Back to Bag</button>
+            <h4>Express Bangladesh Checkout</h4>
+          </div>
+
+          <label>Full Name *
+            <input type="text" id="custName" placeholder="e.g., Tanvir Ahmed" required />
+          </label>
+
+          <label>Mobile Number (BD) *
+            <input type="tel" id="custPhone" placeholder="e.g., 01712345678" pattern="01[3-9][0-9]{8}" required />
+          </label>
+
+          <label>Delivery Zone *
+            <select id="deliveryZone">
+              <option value="dhaka">Inside Dhaka City (৳70 — Free over ৳2,500)</option>
+              <option value="outside">Outside Dhaka / Nationwide (৳130 — Free over ৳2,500)</option>
+            </select>
+          </label>
+
+          <label>Full Delivery Address *
+            <textarea id="custAddress" rows="2" placeholder="House, Road, Block, Area, District" required></textarea>
+          </label>
+
+          <div class="payment-method-group">
+            <span>Payment Method *</span>
+            <label class="radio-card"><input type="radio" name="payMethod" value="Cash on Delivery (COD)" checked /> Cash on Delivery (COD)</label>
+            <label class="radio-card"><input type="radio" name="payMethod" value="bKash Merchant Payment" /> bKash (Instant Checkout)</label>
+            <label class="radio-card"><input type="radio" name="payMethod" value="Nagad Merchant Payment" /> Nagad (Instant Checkout)</label>
+            <label class="radio-card"><input type="radio" name="payMethod" value="VISA / Mastercard" /> Credit / Debit Card</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Confirm Order (<span id="checkoutConfirmTotal">৳0</span>)</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
