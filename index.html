@@ -1,507 +1,2498 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=b11af55a-55cf-4f87-b01f-6615b86f5a65
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHIRA JUTA | Step Boldly — Official Footwear Store Bangladesh</title>
-  <meta name="description" content="CHIRA JUTA — Bangladesh's boldest footwear brand. Shop Sneakers, Leather Formals, Sandals, Kids & Streetwear online with nationwide delivery." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <title>CHIRA JUTA — Built So Tough, Only The Name Is Torn | Official Store</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 for Clean Retail & UI Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              black: '#111111',
+              charcoal: '#1E1E1E',
+              crimson: '#D9232E',
+              crimsonDark: '#B51A24',
+              surface: '#F7F7F7',
+              border: '#E5E5E5',
+            }
+          },
+          boxShadow: {
+            'card': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+            'card-hover': '0 14px 30px -6px rgba(17, 17, 17, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Utility & Scrollbar Refinements */
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #111111;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Hide scrollbar for clean horizontal strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Subtle zoom transition on product cards */
+    .product-img-zoom {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .product-img-zoom {
+      transform: scale(1.06);
+    }
+    /* Slide fade animation */
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
 </head>
-<body>
-  <!-- TOP UTILITY & ANNOUNCEMENT BAR -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-promo">
-        <span class="badge-pill">BD FREE DELIVERY</span>
-        <span>Free Nationwide Delivery on orders over <strong>৳2,500</strong> &bull; Use code <strong>CHIRA10</strong> for 10% OFF</span>
+<body class="antialiased selection:bg-brand-crimson selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP ANNOUNCEMENT BAR                                               -->
+  <!-- ===================================================================== -->
+  <div class="bg-brand-black text-white text-xs border-b border-neutral-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+      <!-- Left / Center Rotating Promo Message -->
+      <div class="flex items-center space-x-2 truncate">
+        <span class="inline-block w-2 h-2 rounded-full bg-brand-crimson animate-pulse shrink-0"></span>
+        <p id="announcement-text" class="font-medium tracking-wide truncate text-[11px] sm:text-xs">
+          FREE NATIONWIDE DELIVERY ON ORDERS OVER ৳2,500 &nbsp;|&nbsp; 7-DAY EASY SIZE EXCHANGE &nbsp;|&nbsp; COD &amp; bKash AVAILABLE
+        </p>
       </div>
-      <div class="top-links">
-        <button type="button" class="top-link-btn" id="openStoreLocatorBtn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Store Locator
+
+      <!-- Right Utility Links: Store Locator & Track Order -->
+      <div class="flex items-center space-x-4 sm:space-x-6 shrink-0 ml-4">
+        <button onclick="openModal('store-locator-modal')" class="hover:text-brand-crimson transition-colors flex items-center gap-1.5 font-medium">
+          <i class="fa-solid fa-location-dot text-brand-crimson"></i>
+          <span class="hidden sm:inline">Store Locator</span>
+          <span class="sm:hidden">Stores</span>
         </button>
-        <span class="divider">|</span>
-        <button type="button" class="top-link-btn" id="openTrackOrderBtn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          Track Order
+        <span class="text-neutral-600">|</span>
+        <button onclick="openModal('track-order-modal')" class="hover:text-brand-crimson transition-colors flex items-center gap-1.5 font-medium">
+          <i class="fa-solid fa-truck-fast text-brand-crimson"></i>
+          <span>Track Order</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- STICKY MAIN HEADER -->
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY MAIN HEADER & NAVIGATION                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-brand-border transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        
+        <!-- Mobile Menu Toggle & Brand Logo -->
+        <div class="flex items-center gap-3">
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open Navigation" class="lg:hidden p-2 -ml-2 text-brand-black hover:text-brand-crimson transition-colors">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
 
-      <!-- BRAND LOGO -->
-      <a href="#top" class="brand-logo" id="brandHomeBtn" aria-label="CHIRA JUTA Home">
-        <svg class="brand-emblem" width="38" height="38" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="44" height="44" rx="8" fill="#111111"/>
-          <path d="M8 28.5C11.5 23 17 21 23 22.5L26 17L35.5 21.5C37 22.2 37.5 24 36.8 25.5L34.5 30H8V28.5Z" fill="#FFFFFF"/>
-          <path d="M21 15L24.5 24L19.5 26.5L23.5 33.5" stroke="#D9232E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="8" y="31.5" width="27" height="2.8" rx="1.4" fill="#D9232E"/>
-        </svg>
-        <div class="brand-text">
-          <span class="brand-name">CHIRA <span class="accent">JUTA</span></span>
-          <span class="brand-tag">DHAKA &bull; EST. 2026</span>
+          <!-- Custom CHIRA JUTA SVG Wordmark + Distressed Sole Emblem -->
+          <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 bg-brand-black rounded-lg flex items-center justify-center relative overflow-hidden group-hover:bg-neutral-900 transition-colors shrink-0">
+              <!-- Geometric Distressed-Sole Emblem -->
+              <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Sole Outer Silhouette -->
+                <path d="M7 10C7 7.79086 8.79086 6 11 6H17.5C21.5 6 24.5 8.8 24.5 12.8C24.5 15.2 23.2 17.3 23.5 19.8C23.8 22.3 25.5 24.2 25.5 26.8C25.5 29.2 23.6 31 21.2 31H12.5C9.5 31 7.5 28.8 7.5 25.8C7.5 23.5 8.6 21.5 8.4 19C8.2 16.5 7 13.5 7 10Z" stroke="#FFFFFF" stroke-width="2.2"/>
+                <!-- Crimson Jagged "Chira" Slash Across Sole -->
+                <path d="M4 21L13.5 16.5L16.5 19.5L28 13" stroke="#D9232E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Tread Marks -->
+                <line x1="11.5" y1="11.5" x2="18.5" y2="11.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <line x1="12" y1="25.5" x2="19.5" y2="25.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex items-center tracking-tighter font-display font-extrabold text-xl sm:text-2xl leading-none">
+                <span class="text-brand-black">CHIRA</span>
+                <span class="text-brand-crimson ml-1">JUTA</span>
+              </div>
+              <span class="text-[9px] sm:text-[10px] font-semibold tracking-[0.18em] text-neutral-500 uppercase mt-0.5">
+                Est. Dhaka • Tough Sole
+              </span>
+            </div>
+          </a>
         </div>
-      </a>
 
-      <!-- PRIMARY NAV -->
-      <nav class="main-nav" id="mainNav" aria-label="Primary Categories">
-        <button type="button" class="nav-link active" data-filter-type="category" data-filter-value="All">All</button>
-        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Men">Men</button>
-        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Women">Women</button>
-        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Kids">Kids</button>
-        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Sneakers">Sneakers</button>
-        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Formal">Formal</button>
-        <button type="button" class="nav-link" data-filter-type="category" data-filter-value="Sandals">Sandals</button>
-        <button type="button" class="nav-link nav-sale" data-filter-type="category" data-filter-value="Sale">Sale</button>
-      </nav>
+        <!-- Desktop Primary Category Navigation -->
+        <nav class="hidden lg:flex items-center space-x-6 xl:space-x-7 text-[13px] font-bold uppercase tracking-wider">
+          <button onclick="filterFromNav('all')" class="nav-link text-brand-black hover:text-brand-crimson transition-colors py-2 border-b-2 border-brand-crimson" data-nav="all">All Footwear</button>
+          <button onclick="filterFromNav('new')" class="nav-link text-neutral-700 hover:text-brand-crimson transition-colors py-2 border-b-2 border-transparent" data-nav="new">New Arrivals</button>
+          <button onclick="filterFromNav('Men')" class="nav-link text-neutral-700 hover:text-brand-crimson transition-colors py-2 border-b-2 border-transparent" data-nav="Men">Men</button>
+          <button onclick="filterFromNav('Women')" class="nav-link text-neutral-700 hover:text-brand-crimson transition-colors py-2 border-b-2 border-transparent" data-nav="Women">Women</button>
+          <button onclick="filterFromNav('Kids')" class="nav-link text-neutral-700 hover:text-brand-crimson transition-colors py-2 border-b-2 border-transparent" data-nav="Kids">Kids</button>
+          <button onclick="filterFromNav('Street')" class="nav-link text-neutral-700 hover:text-brand-crimson transition-colors py-2 border-b-2 border-transparent" data-nav="Street">Street &amp; Distressed</button>
+          <button onclick="filterFromNav('sale')" class="nav-link text-brand-crimson hover:text-brand-crimsonDark transition-colors py-2 border-b-2 border-transparent flex items-center gap-1" data-nav="sale">
+            <span>Flash Sale</span>
+            <span class="bg-brand-crimson text-white text-[9px] px-1.5 py-0.5 rounded font-extrabold">HOT</span>
+          </button>
+        </nav>
 
-      <!-- SEARCH & ACTION ICONS -->
-      <div class="header-actions">
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="searchInput" placeholder="Search shoes, TALI, leather..." aria-label="Search products" />
+        <!-- Search Input + Wishlist + Bag Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Desktop Real-Time Search Bar -->
+          <div class="relative hidden md:block w-48 xl:w-64">
+            <input 
+              type="text" 
+              id="desktop-search-input"
+              oninput="handleSearch(this.value)"
+              placeholder="Search shoes, Tali, Fatak..." 
+              class="w-full bg-brand-surface border border-brand-border rounded-full pl-9 pr-8 py-2 text-xs font-medium text-brand-black placeholder-neutral-400 focus:outline-none focus:border-brand-black focus:bg-white transition-all"
+            />
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-xs"></i>
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-brand-black text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Wishlist Trigger -->
+          <button onclick="openDrawer('wishlist-drawer')" aria-label="Saved Wishlist" class="relative p-2.5 rounded-full hover:bg-brand-surface text-brand-black transition-colors">
+            <i class="fa-regular fa-heart text-lg"></i>
+            <span id="wishlist-badge" class="absolute top-1 right-1 w-4 h-4 rounded-full bg-brand-black text-white text-[10px] font-bold flex items-center justify-center tabular-nums">0</span>
+          </button>
+
+          <!-- Shopping Bag Trigger -->
+          <button onclick="openDrawer('cart-drawer')" aria-label="Shopping Bag" class="relative flex items-center gap-2 bg-brand-black hover:bg-brand-crimson text-white px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full transition-colors">
+            <i class="fa-solid fa-bag-shopping text-sm"></i>
+            <span class="hidden sm:inline text-xs font-bold uppercase tracking-wider">Bag</span>
+            <span id="cart-badge" class="bg-white text-brand-black text-[11px] font-extrabold px-1.5 py-0.2 rounded-full tabular-nums">0</span>
+          </button>
         </div>
-
-        <button type="button" class="icon-action-btn" id="openWishlistBtn" aria-label="Wishlist">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          <span class="count-badge" id="wishlistCount">0</span>
-        </button>
-
-        <button type="button" class="icon-action-btn" id="openCartBtn" aria-label="Shopping Bag">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          <span class="count-badge accent-bg" id="cartCount">0</span>
-        </button>
       </div>
+
+      <!-- Mobile Search Bar (Visible below md) -->
+      <div class="pb-3 md:hidden">
+        <div class="relative">
+          <input 
+            type="text" 
+            id="mobile-search-input"
+            oninput="handleSearch(this.value)"
+            placeholder="Search sneakers, formals, Tali, Fatak..." 
+            class="w-full bg-brand-surface border border-brand-border rounded-lg pl-9 pr-8 py-2 text-xs font-medium text-brand-black placeholder-neutral-400 focus:outline-none focus:border-brand-black focus:bg-white"
+          />
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 text-xs"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Category Drawer -->
+    <div id="mobile-nav-menu" class="hidden lg:hidden bg-white border-t border-brand-border px-4 pt-2 pb-5 space-y-1 shadow-lg">
+      <button onclick="filterFromNav('all'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-brand-surface">All Footwear</button>
+      <button onclick="filterFromNav('new'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-brand-surface">New Arrivals</button>
+      <button onclick="filterFromNav('Men'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-brand-surface">Men's Collection</button>
+      <button onclick="filterFromNav('Women'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-brand-surface">Women's Collection</button>
+      <button onclick="filterFromNav('Kids'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-brand-surface">Kids' Footwear</button>
+      <button onclick="filterFromNav('Street'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider hover:bg-brand-surface">Street &amp; Distressed</button>
+      <button onclick="filterFromNav('sale'); toggleMobileMenu();" class="block w-full text-left py-2.5 px-3 rounded-lg text-sm font-bold uppercase tracking-wider text-brand-crimson bg-red-50">Flash Sale — Up to 30% Off</button>
     </div>
   </header>
 
-  <!-- HERO CAROUSEL -->
-  <section class="hero-section" id="top">
-    <div class="hero-slider" id="heroSlider">
-      <!-- Slide 1 -->
-      <div class="hero-slide active" style="--slide-bg: linear-gradient(125deg, #111111 0%, #1E1E1E 58%, #3B0D11 100%);">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <span class="hero-kicker">NEW ARRIVAL &bull; DHAKA STREET EDITION</span>
-            <h1>BUILT FOR STREETS THAT NEVER SLOW DOWN.</h1>
-            <p>High-grip vulcanized soles, breathable ripstop uppers, and unapologetic Bangladeshi street attitude. Engineered for rain, rush hour, and late-night adda.</p>
-            <div class="hero-cta-group">
-              <button type="button" class="btn btn-primary" data-hero-filter="Sneakers">Shop FATAK Sneakers</button>
-              <button type="button" class="btn btn-outline-light" data-hero-filter="All">Explore Full Catalog</button>
+  <!-- ===================================================================== -->
+  <!-- 3. FULL-WIDTH HERO CAROUSEL (3 INTERACTIVE SLIDES)                    -->
+  <!-- ===================================================================== -->
+  <section aria-label="Featured Collections" class="relative bg-brand-black overflow-hidden">
+    <div id="hero-slides-container" class="relative h-[460px] sm:h-[520px] lg:h-[580px] w-full">
+      
+      <!-- Slide 1: THE CHIRA EDITION '26 -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10" data-slide="0">
+        <img 
+          src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1800&q=85" 
+          onerror="this.src='https://placehold.co/1600x700/111111/FFFFFF?text=CHIRA+EDITION+26'"
+          alt="The Chira Edition 26 Street Sneakers" 
+          class="w-full h-full object-cover object-center opacity-55"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+        <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+          <div class="max-w-xl text-white space-y-4 sm:space-y-5 animate-slide-up">
+            <div class="inline-flex items-center gap-2 bg-brand-crimson text-white text-[11px] font-extrabold uppercase tracking-[0.2em] px-3 py-1.5 rounded">
+              <span>DROP 01 • DHAKA STREETWEAR</span>
             </div>
-          </div>
-          <div class="hero-visual">
-            <div class="hero-card-art">
-              <span class="art-tag">FATAK PRO HIGH-TOP &bull; ৳3,490</span>
-              <svg viewBox="0 0 420 260" class="hero-shoe-svg" aria-hidden="true">
-                <defs>
-                  <linearGradient id="soleGrad1" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="100%" stop-color="#E2E2E2"/>
-                  </linearGradient>
-                </defs>
-                <ellipse cx="215" cy="222" rx="165" ry="16" fill="rgba(0,0,0,0.45)"/>
-                <path d="M62 178 C80 120, 145 92, 205 106 L248 64 L344 102 C364 112, 372 142, 362 178 Z" fill="#D9232E"/>
-                <path d="M120 178 C142 132, 198 118, 255 130 L328 118 L355 178 Z" fill="#181818"/>
-                <path d="M185 110 L212 162 L176 172" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none"/>
-                <rect x="56" y="176" width="312" height="24" rx="10" fill="url(#soleGrad1)"/>
-                <path d="M72 200 H352" stroke="#D9232E" stroke-width="4" stroke-dasharray="14 8"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 2 -->
-      <div class="hero-slide" style="--slide-bg: linear-gradient(125deg, #241914 0%, #141110 65%, #2D1E17 100%);">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <span class="hero-kicker">CHIRA LUXE &bull; FULL-GRAIN LEATHER</span>
-            <h1>BOARDROOM SHARP. WEDDING READY.</h1>
-            <p>Hand-burnished Bangladeshi crust leather oxfords, monk straps, and cushioned loafers crafted for 12-hour comfort from Motijheel to Gulshan.</p>
-            <div class="hero-cta-group">
-              <button type="button" class="btn btn-primary" data-hero-filter="Formal">Shop CHIRA LUXE</button>
-              <button type="button" class="btn btn-outline-light" data-hero-filter="Men">Men's Collection</button>
-            </div>
-          </div>
-          <div class="hero-visual">
-            <div class="hero-card-art">
-              <span class="art-tag">GULSHAN OXFORD DERBY &bull; ৳5,890</span>
-              <svg viewBox="0 0 420 260" class="hero-shoe-svg" aria-hidden="true">
-                <ellipse cx="215" cy="222" rx="165" ry="15" fill="rgba(0,0,0,0.45)"/>
-                <path d="M58 176 C75 134, 155 120, 222 126 L262 88 L350 118 C366 128, 370 156, 360 176 Z" fill="#7C3F23"/>
-                <path d="M145 125 L230 148 L266 96" stroke="#C67D53" stroke-width="4" fill="none"/>
-                <path d="M56 176 H364 L356 196 H148 L142 204 H62 Z" fill="#1A120E"/>
-              </svg>
+            <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06]">
+              THE CHIRA EDITION '26
+            </h1>
+            <p class="text-sm sm:text-base text-neutral-200 font-medium leading-relaxed">
+              Engineered for Dhaka streets. Heavy-duty raw-edge canvas, triple-stitched foxing, and vulcanized rubber soles. <span class="text-white font-bold underline decoration-brand-crimson decoration-2">Built so tough, only the name is torn.</span>
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button onclick="filterFromHero('Street', 'FATAK')" class="bg-brand-crimson hover:bg-brand-crimsonDark text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg transition-all shadow-lg flex items-center gap-2">
+                <span>Shop Distressed Sneakers</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button onclick="filterFromNav('all')" class="bg-white/15 hover:bg-white hover:text-brand-black backdrop-blur-sm text-white border border-white/30 font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg transition-all">
+                Explore Full Catalog
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Slide 3 -->
-      <div class="hero-slide" style="--slide-bg: linear-gradient(125deg, #0E2229 0%, #111111 60%, #1F2E35 100%);">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <span class="hero-kicker">EVERYDAY VALUE &bull; STARTING AT ৳1,290</span>
-            <h1>LIGHT ON FEET. LIGHTER ON WALLET.</h1>
-            <p>Discover TALI daily canvas and DOUR featherweight runners—designed for university commutes, morning walks, and effortless everyday style.</p>
-            <div class="hero-cta-group">
-              <button type="button" class="btn btn-primary" data-hero-filter="Sale">Shop Hot Deals</button>
-              <button type="button" class="btn btn-outline-light" data-hero-filter="Sandals">Sandals &amp; Slides</button>
+      <!-- Slide 2: TALI EXECUTIVE FORMALS -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0" data-slide="1">
+        <img 
+          src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=1800&q=85" 
+          onerror="this.src='https://placehold.co/1600x700/1E1E1E/FFFFFF?text=TALI+EXECUTIVE+FORMALS'"
+          alt="Tali Executive Leather Formals" 
+          class="w-full h-full object-cover object-center opacity-55"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+        <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+          <div class="max-w-xl text-white space-y-4 sm:space-y-5">
+            <div class="inline-flex items-center gap-2 bg-white text-brand-black text-[11px] font-extrabold uppercase tracking-[0.2em] px-3 py-1.5 rounded">
+              <span>TALI HERITAGE LEATHER</span>
             </div>
-          </div>
-          <div class="hero-visual">
-            <div class="hero-card-art">
-              <span class="art-tag">DOUR NITRO RUNNER &bull; ৳2,690</span>
-              <svg viewBox="0 0 420 260" class="hero-shoe-svg" aria-hidden="true">
-                <ellipse cx="215" cy="222" rx="165" ry="15" fill="rgba(0,0,0,0.45)"/>
-                <path d="M64 176 C90 126, 165 108, 225 114 L268 78 L352 115 C366 126, 368 152, 356 176 Z" fill="#00A896"/>
-                <path d="M110 152 Q210 130 338 155" stroke="#FFFFFF" stroke-width="6" fill="none"/>
-                <path d="M52 176 Q210 168 368 182 L356 204 Q205 194 58 198 Z" fill="#FFFFFF"/>
-              </svg>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06]">
+              TALI EXECUTIVE FORMALS
+            </h2>
+            <p class="text-sm sm:text-base text-neutral-200 font-medium leading-relaxed">
+              Zero Tear Guarantee. Hand-finished full-grain Bangladeshi crust leather Oxfords, Derbies &amp; Tassel Loafers crafted for boardrooms and weddings.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button onclick="filterFromHero('Formal Shoes', 'TALI')" class="bg-brand-crimson hover:bg-brand-crimsonDark text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg transition-all shadow-lg flex items-center gap-2">
+                <span>Shop TALI Leather</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button onclick="filterFromHero('Loafers', 'all')" class="bg-white/15 hover:bg-white hover:text-brand-black backdrop-blur-sm text-white border border-white/30 font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg transition-all">
+                View Loafers
+              </button>
             </div>
           </div>
         </div>
       </div>
 
-      <button type="button" class="slider-arrow prev" id="heroPrev" aria-label="Previous Slide">&#10094;</button>
-      <button type="button" class="slider-arrow next" id="heroNext" aria-label="Next Slide">&#10095;</button>
-      <div class="slider-dots" id="heroDots">
-        <button type="button" class="dot active" data-slide="0" aria-label="Slide 1"></button>
-        <button type="button" class="dot" data-slide="1" aria-label="Slide 2"></button>
-        <button type="button" class="dot" data-slide="2" aria-label="Slide 3"></button>
+      <!-- Slide 3: MONSOON & EVERYDAY SLIDES -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none z-0" data-slide="2">
+        <img 
+          src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=85" 
+          onerror="this.src='https://placehold.co/1600x700/111111/D9232E?text=UNSTOPPABLE+GRIP'"
+          alt="Monsoon and Everyday Runners & Slides" 
+          class="w-full h-full object-cover object-center opacity-55"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+        <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+          <div class="max-w-xl text-white space-y-4 sm:space-y-5">
+            <div class="inline-flex items-center gap-2 bg-brand-crimson text-white text-[11px] font-extrabold uppercase tracking-[0.2em] px-3 py-1.5 rounded">
+              <span>ALL-WEATHER PERFORMANCE</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.06]">
+              MONSOON &amp; EVERYDAY GRIP
+            </h2>
+            <p class="text-sm sm:text-base text-neutral-200 font-medium leading-relaxed">
+              Unstoppable hydro-tread traction for rainy Dhaka commutes. Featherlight EVA cushioning across DOUR runners and all-weather comfort slides.
+            </p>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button onclick="filterFromHero('Sandals & Slides', 'all')" class="bg-brand-crimson hover:bg-brand-crimsonDark text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg transition-all shadow-lg flex items-center gap-2">
+                <span>Shop Sandals &amp; Slides</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+              <button onclick="filterFromHero('all', 'DOUR')" class="bg-white/15 hover:bg-white hover:text-brand-black backdrop-blur-sm text-white border border-white/30 font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg transition-all">
+                Shop DOUR Runners
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Prev / Next Arrows -->
+      <button onclick="prevHeroSlide()" aria-label="Previous Slide" class="hidden sm:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-brand-crimson text-white backdrop-blur-md items-center justify-center transition-colors">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button onclick="nextHeroSlide()" aria-label="Next Slide" class="hidden sm:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-brand-crimson text-white backdrop-blur-md items-center justify-center transition-colors">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <!-- Slide Indicators -->
+      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+        <button onclick="goToHeroSlide(0)" class="hero-dot w-8 h-1.5 rounded-full bg-brand-crimson transition-all" aria-label="Slide 1"></button>
+        <button onclick="goToHeroSlide(1)" class="hero-dot w-3 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all" aria-label="Slide 2"></button>
+        <button onclick="goToHeroSlide(2)" class="hero-dot w-3 h-1.5 rounded-full bg-white/40 hover:bg-white transition-all" aria-label="Slide 3"></button>
       </div>
     </div>
   </section>
 
-  <!-- VISUAL CATEGORY STRIP -->
-  <section class="category-strip-section">
-    <div class="container">
-      <div class="section-header-row">
+  <!-- ===================================================================== -->
+  <!-- 4. VISUAL CATEGORY STRIP ("SHOP BY CATEGORY")                         -->
+  <!-- ===================================================================== -->
+  <section class="py-10 sm:py-14 bg-white border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between mb-6 sm:mb-8">
         <div>
-          <span class="eyebrow">SHOP BY CATEGORY</span>
-          <h2>Find Your Stride</h2>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-crimson">Curated Footwear</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-brand-black mt-1">
+            Shop By Category
+          </h2>
         </div>
-        <button type="button" class="text-reset-btn" id="resetAllFiltersBtn">View All 12 Styles &rarr;</button>
+        <button onclick="selectCategory('all')" class="text-xs font-bold uppercase tracking-wider text-neutral-600 hover:text-brand-crimson transition-colors flex items-center gap-1">
+          <span>Reset Filter</span>
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
       </div>
 
-      <div class="category-strip-grid">
-        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Men">
-          <div class="cat-icon">👟</div>
-          <span class="cat-title">Men</span>
-          <span class="cat-sub">Sneakers &amp; Formals</span>
-        </button>
-        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Women">
-          <div class="cat-icon">👠</div>
-          <span class="cat-title">Women</span>
-          <span class="cat-sub">Flats, Heels &amp; Kicks</span>
-        </button>
-        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Kids">
-          <div class="cat-icon">⚡</div>
-          <span class="cat-title">Kids</span>
-          <span class="cat-sub">School &amp; Play</span>
-        </button>
-        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Sneakers">
-          <div class="cat-icon">🔥</div>
-          <span class="cat-title">Sneakers</span>
-          <span class="cat-sub">Street &amp; High-Tops</span>
-        </button>
-        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Formal">
-          <div class="cat-icon">👞</div>
-          <span class="cat-title">Leather Formal</span>
-          <span class="cat-sub">Full-Grain Craft</span>
-        </button>
-        <button type="button" class="cat-card" data-filter-type="category" data-filter-value="Sandals">
-          <div class="cat-icon">🩴</div>
-          <span class="cat-title">Sandals &amp; Slides</span>
-          <span class="cat-sub">Monsoon &amp; Daily</span>
-        </button>
+      <!-- Horizontal Scrollable / Grid Category Strip -->
+      <div id="category-strip" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
+        <!-- Injected dynamically via JS for crisp active ring states -->
       </div>
     </div>
   </section>
 
-  <!-- 4 SIGNATURE SUB-BRANDS SHOWCASE (APEX STYLE) -->
-  <section class="subbrands-section">
-    <div class="container">
-      <div class="section-header-row">
-        <div>
-          <span class="eyebrow">OUR HOUSE LABELS</span>
-          <h2>Four Signature Sub-Brands</h2>
-        </div>
-        <span class="muted-note">Click any label to filter catalog</span>
+  <!-- ===================================================================== -->
+  <!-- 5. SIGNATURE SUB-BRANDS SHOWCASE (APEX-INSPIRED HOUSE OF BRANDS)      -->
+  <!-- ===================================================================== -->
+  <section class="py-12 sm:py-16 bg-brand-surface border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-crimson">House of Chira Juta</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-brand-black mt-1">
+          Our Signature Sub-Brands
+        </h2>
+        <p class="text-xs sm:text-sm text-neutral-600 mt-2">
+          Four specialized footwear labels crafted in Bangladesh—click any label to explore its dedicated collection.
+        </p>
       </div>
 
-      <div class="subbrands-grid">
-        <button type="button" class="subbrand-card" data-filter-type="brand" data-filter-value="TALI">
-          <div class="sb-badge">DAILY CASUALS</div>
-          <h3>TALI</h3>
-          <p>Rugged canvas low-tops &amp; breathable campus essentials built for daily grind.</p>
-          <span class="sb-cta">Explore TALI &rarr;</span>
-        </button>
-
-        <button type="button" class="subbrand-card" data-filter-type="brand" data-filter-value="FATAK">
-          <div class="sb-badge red">STREETWEAR</div>
-          <h3>FATAK</h3>
-          <p>Bold chunky silhouettes, contrast stitching &amp; limited-drop Dhaka street heat.</p>
-          <span class="sb-cta">Explore FATAK &rarr;</span>
-        </button>
-
-        <button type="button" class="subbrand-card" data-filter-type="brand" data-filter-value="DOUR">
-          <div class="sb-badge">ATHLEISURE</div>
-          <h3>DOUR</h3>
-          <p>Featherweight EVA foam runners &amp; high-rebound trainers for non-stop motion.</p>
-          <span class="sb-cta">Explore DOUR &rarr;</span>
-        </button>
-
-        <button type="button" class="subbrand-card" data-filter-type="brand" data-filter-value="CHIRA LUXE">
-          <div class="sb-badge gold">HERITAGE LEATHER</div>
-          <h3>CHIRA LUXE</h3>
-          <p>Hand-finished full-grain leather oxfords, loafers &amp; festive dress footwear.</p>
-          <span class="sb-cta">Explore LUXE &rarr;</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRODUCT CATALOG SECTION -->
-  <section class="catalog-section" id="catalogSection">
-    <div class="container">
-      <div class="catalog-toolbar">
-        <div>
-          <span class="eyebrow" id="activeFilterLabel">SHOWING: ALL FOOTWEAR</span>
-          <h2 id="catalogHeading">Featured Collection</h2>
-        </div>
-
-        <div class="toolbar-controls">
-          <div class="filter-pills" id="quickFilterPills">
-            <button type="button" class="pill active" data-filter-type="category" data-filter-value="All">All</button>
-            <button type="button" class="pill" data-filter-type="brand" data-filter-value="TALI">TALI</button>
-            <button type="button" class="pill" data-filter-type="brand" data-filter-value="FATAK">FATAK</button>
-            <button type="button" class="pill" data-filter-type="brand" data-filter-value="DOUR">DOUR</button>
-            <button type="button" class="pill" data-filter-type="brand" data-filter-value="CHIRA LUXE">CHIRA LUXE</button>
-            <button type="button" class="pill sale-pill" data-filter-type="category" data-filter-value="Sale">On Sale</button>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Brand 1: TALI -->
+        <div onclick="filterBySubBrand('TALI')" class="subbrand-card group cursor-pointer bg-white rounded-xl overflow-hidden border border-brand-border hover:border-brand-black shadow-card hover:shadow-card-hover transition-all" data-subbrand="TALI">
+          <div class="relative h-48 overflow-hidden bg-neutral-900">
+            <img 
+              src="https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=80" 
+              onerror="this.src='https://placehold.co/600x400/111111/FFFFFF?text=TALI+FORMALS'"
+              alt="TALI Heritage Leather Formals" 
+              class="w-full h-full object-cover opacity-85 product-img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-neutral-300 font-semibold">Since 2018</span>
+                <h3 class="font-display font-extrabold text-2xl tracking-tight">TALI</h3>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-white text-brand-black flex items-center justify-center group-hover:bg-brand-crimson group-hover:text-white transition-colors">
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </span>
+            </div>
           </div>
-
-          <select id="sortSelect" class="sort-select" aria-label="Sort Products">
-            <option value="featured">Sort: Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="rating">Top Rated</option>
-          </select>
+          <div class="p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-crimson">Heritage Leather Formals</p>
+            <p class="text-xs text-neutral-600 mt-1 line-clamp-2">Full-grain Savar tannery leather Oxfords, Derbies &amp; boardroom loafers.</p>
+          </div>
         </div>
-      </div>
 
-      <div class="product-grid" id="productGrid">
-        <!-- Populated dynamically by js/app.js -->
+        <!-- Brand 2: FATAK -->
+        <div onclick="filterBySubBrand('FATAK')" class="subbrand-card group cursor-pointer bg-white rounded-xl overflow-hidden border border-brand-border hover:border-brand-black shadow-card hover:shadow-card-hover transition-all" data-subbrand="FATAK">
+          <div class="relative h-48 overflow-hidden bg-neutral-900">
+            <img 
+              src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=800&q=80" 
+              onerror="this.src='https://placehold.co/600x400/D9232E/FFFFFF?text=FATAK+STREET'"
+              alt="FATAK Raw Streetwear & Distressed High-Tops" 
+              class="w-full h-full object-cover opacity-85 product-img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-brand-crimson font-bold">Flagship Street</span>
+                <h3 class="font-display font-extrabold text-2xl tracking-tight">FATAK</h3>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-white text-brand-black flex items-center justify-center group-hover:bg-brand-crimson group-hover:text-white transition-colors">
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-crimson">Raw Streetwear &amp; High-Tops</p>
+            <p class="text-xs text-neutral-600 mt-1 line-clamp-2">Distressed-edge canvas, chunky vulcanized soles &amp; Dhaka youth culture kicks.</p>
+          </div>
+        </div>
+
+        <!-- Brand 3: DOUR -->
+        <div onclick="filterBySubBrand('DOUR')" class="subbrand-card group cursor-pointer bg-white rounded-xl overflow-hidden border border-brand-border hover:border-brand-black shadow-card hover:shadow-card-hover transition-all" data-subbrand="DOUR">
+          <div class="relative h-48 overflow-hidden bg-neutral-900">
+            <img 
+              src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80" 
+              onerror="this.src='https://placehold.co/600x400/111111/FFFFFF?text=DOUR+RUNNERS'"
+              alt="DOUR Lightweight Running & Everyday Trainers" 
+              class="w-full h-full object-cover opacity-85 product-img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-neutral-300 font-semibold">Active Motion</span>
+                <h3 class="font-display font-extrabold text-2xl tracking-tight">DOUR</h3>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-white text-brand-black flex items-center justify-center group-hover:bg-brand-crimson group-hover:text-white transition-colors">
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-crimson">Lightweight Running &amp; Trainers</p>
+            <p class="text-xs text-neutral-600 mt-1 line-clamp-2">Breathable knit uppers and high-rebound EVA midsoles for Hatirjheel runs.</p>
+          </div>
+        </div>
+
+        <!-- Brand 4: CHIRA LUXE -->
+        <div onclick="filterBySubBrand('CHIRA LUXE')" class="subbrand-card group cursor-pointer bg-white rounded-xl overflow-hidden border border-brand-border hover:border-brand-black shadow-card hover:shadow-card-hover transition-all" data-subbrand="CHIRA LUXE">
+          <div class="relative h-48 overflow-hidden bg-neutral-900">
+            <img 
+              src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80" 
+              onerror="this.src='https://placehold.co/600x400/1E1E1E/FFFFFF?text=CHIRA+LUXE'"
+              alt="CHIRA LUXE Women's Contemporary Footwear" 
+              class="w-full h-full object-cover opacity-85 product-img-zoom"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.22em] text-neutral-300 font-semibold">Women's Studio</span>
+                <h3 class="font-display font-extrabold text-2xl tracking-tight">CHIRA LUXE</h3>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-white text-brand-black flex items-center justify-center group-hover:bg-brand-crimson group-hover:text-white transition-colors">
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+              </span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-crimson">Women's Chic &amp; Contemporary</p>
+            <p class="text-xs text-neutral-600 mt-1 line-clamp-2">Sculpted block heels, cushioned mules, and festive sandals built for all-day grace.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- TRUST & SERVICE STRIP -->
-  <section class="trust-strip">
-    <div class="container trust-grid">
-      <div class="trust-item">
-        <strong>Nationwide Delivery</strong>
-        <span>24–48h in Dhaka &bull; 2–4 days across 64 districts</span>
+  <!-- ===================================================================== -->
+  <!-- 6. MAIN PRODUCT CATALOG WITH FILTER TABS & SORTING                    -->
+  <!-- ===================================================================== -->
+  <section id="catalog-section" class="py-12 sm:py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Catalog Header & Active Filter Status -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-brand-border">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 bg-brand-crimson rounded-sm"></span>
+            <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-neutral-500">Official Storefront</span>
+          </div>
+          <h2 id="catalog-heading" class="font-display font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-brand-black mt-1">
+            All Footwear
+          </h2>
+          <p id="catalog-subheading" class="text-xs sm:text-sm text-neutral-500 mt-1">
+            Showing <span id="product-count" class="font-bold text-brand-black">12</span> authentic Chira Juta styles
+          </p>
+        </div>
+
+        <!-- Sort Dropdown & Active Sub-brand Pill -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="active-filter-pills" class="flex flex-wrap items-center gap-2"></div>
+
+          <div class="flex items-center gap-2 bg-brand-surface border border-brand-border rounded-lg px-3 py-2">
+            <label for="sort-select" class="text-xs font-semibold text-neutral-500 whitespace-nowrap">Sort By:</label>
+            <select id="sort-select" onchange="handleSort(this.value)" class="bg-transparent text-xs font-bold text-brand-black focus:outline-none cursor-pointer">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="discount">Highest Discount</option>
+            </select>
+          </div>
+        </div>
       </div>
-      <div class="trust-item">
-        <strong>7-Day Easy Size Exchange</strong>
-        <span>Free size swap at any CHIRA JUTA flagship store</span>
+
+      <!-- Filter Tabs Bar -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-5">
+        <button onclick="setQuickTab('all')" class="quick-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all bg-brand-black text-white" data-tab="all">
+          All Products
+        </button>
+        <button onclick="setQuickTab('new')" class="quick-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all bg-brand-surface text-neutral-700 hover:bg-neutral-200" data-tab="new">
+          New Arrivals
+        </button>
+        <button onclick="setQuickTab('bestseller')" class="quick-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all bg-brand-surface text-neutral-700 hover:bg-neutral-200" data-tab="bestseller">
+          Best Sellers
+        </button>
+        <button onclick="setQuickTab('under2500')" class="quick-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all bg-brand-surface text-neutral-700 hover:bg-neutral-200" data-tab="under2500">
+          Under ৳2,500
+        </button>
+        <button onclick="setQuickTab('sale')" class="quick-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all bg-brand-surface text-brand-crimson hover:bg-red-50 border border-red-200" data-tab="sale">
+          <i class="fa-solid fa-bolt mr-1"></i> Flash Sale
+        </button>
       </div>
-      <div class="trust-item">
-        <strong>100% Authentic Craft</strong>
-        <span>6-month sole &amp; stitching warranty on all pairs</span>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically via JS -->
       </div>
-      <div class="trust-item">
-        <strong>Flexible BD Payments</strong>
-        <span>Cash on Delivery, bKash, Nagad &amp; Cards</span>
+
+      <!-- Empty State if Search/Filter returns 0 items -->
+      <div id="empty-catalog-state" class="hidden py-16 text-center max-w-md mx-auto">
+        <div class="w-16 h-16 rounded-full bg-brand-surface text-neutral-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+          <i class="fa-solid fa-shoe-prints"></i>
+        </div>
+        <h3 class="font-display font-bold text-xl text-brand-black">No matching shoes found</h3>
+        <p class="text-sm text-neutral-500 mt-1">Try clearing your search term or resetting active category filters.</p>
+        <button onclick="resetAllFilters()" class="mt-5 bg-brand-black hover:bg-brand-crimson text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg transition-colors">
+          Show All Footwear
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="brand-text">
-          <span class="brand-name" style="color:#fff;">CHIRA <span class="accent">JUTA</span></span>
+  <!-- ===================================================================== -->
+  <!-- 9A. APEX-STYLE TRUST PILLARS                                          -->
+  <!-- ===================================================================== -->
+  <section class="bg-brand-surface border-t border-b border-brand-border py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-brand-border">
+          <div class="w-11 h-11 rounded-lg bg-brand-black text-white flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm uppercase tracking-wide text-brand-black">Authentic Craftsmanship</h4>
+            <p class="text-xs text-neutral-500 mt-1 leading-relaxed">100% genuine Savar full-grain leather &amp; high-abrasion vulcanized soles.</p>
+          </div>
         </div>
-        <p>Born in Dhaka. Crafted for every walk of life—from rain-slicked alleyways to boardroom floors. Because even a torn sole tells a story worth wearing.</p>
-        <p class="footer-hotline">Customer Care: <strong>+880 9613-244725</strong> (10 AM – 10 PM)</p>
-      </div>
 
-      <div>
-        <h4>Shop</h4>
-        <ul>
-          <li><a href="#catalogSection" data-footer-cat="Men">Men's Footwear</a></li>
-          <li><a href="#catalogSection" data-footer-cat="Women">Women's Footwear</a></li>
-          <li><a href="#catalogSection" data-footer-cat="Kids">Kids' Collection</a></li>
-          <li><a href="#catalogSection" data-footer-cat="Sneakers">Street Sneakers</a></li>
-          <li><a href="#catalogSection" data-footer-cat="Formal">CHIRA LUXE Leather</a></li>
-        </ul>
-      </div>
+        <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-brand-border">
+          <div class="w-11 h-11 rounded-lg bg-brand-crimson text-white flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm uppercase tracking-wide text-brand-black">7-Day Hassle-Free Exchange</h4>
+            <p class="text-xs text-neutral-500 mt-1 leading-relaxed">Wrong size? Exchange at your doorstep or any Dhaka &amp; CTG flagship store.</p>
+          </div>
+        </div>
 
-      <div>
-        <h4>Customer Service</h4>
-        <ul>
-          <li><button type="button" class="footer-link-btn" id="footerTrackBtn">Track Your Order</button></li>
-          <li><button type="button" class="footer-link-btn" id="footerStoreBtn">Find a Store (5 Outlets)</button></li>
-          <li><button type="button" class="footer-link-btn" id="footerSizeGuideBtn">EU / BD Size Guide</button></li>
-          <li><span>7-Day Return &amp; Exchange Policy</span></li>
-        </ul>
-      </div>
+        <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-brand-border">
+          <div class="w-11 h-11 rounded-lg bg-brand-black text-white flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm uppercase tracking-wide text-brand-black">Express Bangladesh Delivery</h4>
+            <p class="text-xs text-neutral-500 mt-1 leading-relaxed">24–48 hrs inside Dhaka Metro &amp; 2–4 days across all 64 districts.</p>
+          </div>
+        </div>
 
-      <div>
-        <h4>We Accept</h4>
-        <div class="payment-badges">
-          <span class="pay-tag bkash">bKash</span>
-          <span class="pay-tag nagad">Nagad</span>
-          <span class="pay-tag cod">Cash on Delivery</span>
-          <span class="pay-tag card">VISA / Mastercard</span>
+        <div class="flex items-start gap-4 p-4 bg-white rounded-xl border border-brand-border">
+          <div class="w-11 h-11 rounded-lg bg-brand-crimson text-white flex items-center justify-center shrink-0 text-lg">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-sm uppercase tracking-wide text-brand-black">bKash / Nagad / COD</h4>
+            <p class="text-xs text-neutral-500 mt-1 leading-relaxed">Pay cash upon inspection or checkout seamlessly with bKash, Nagad &amp; Cards.</p>
+          </div>
         </div>
       </div>
     </div>
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <span>&copy; 2026 CHIRA JUTA Footwear Ltd. All rights reserved.</span>
-        <span>Designed &amp; Engineered in Bangladesh</span>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 9B. DARK MULTI-COLUMN FOOTER                                          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-brand-black text-white pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-neutral-800">
+        
+        <!-- Column 1: Brand Story & Socials -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 bg-brand-crimson rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-shoe-prints text-white text-sm"></i>
+            </div>
+            <span class="font-display font-extrabold text-2xl tracking-tight">CHIRA <span class="text-brand-crimson">JUTA</span></span>
+          </div>
+          <p class="text-xs font-bold uppercase tracking-widest text-neutral-400">
+            "Built So Tough, Only The Name Is Torn"
+          </p>
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            Born in Dhaka, Chira Juta challenges throwaway fast-fashion footwear. Every pair undergoes 18,000-flex stress testing to survive monsoon puddles, rickshaw pedals, and concrete miles.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#facebook" onclick="showToast('Following @ChiraJutaBD on Facebook'); return false;" aria-label="Facebook" class="w-9 h-9 rounded-full bg-neutral-900 hover:bg-brand-crimson flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-facebook-f text-sm"></i>
+            </a>
+            <a href="#instagram" onclick="showToast('Following @ChiraJuta.Official on Instagram'); return false;" aria-label="Instagram" class="w-9 h-9 rounded-full bg-neutral-900 hover:bg-brand-crimson flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-instagram text-sm"></i>
+            </a>
+            <a href="#youtube" onclick="showToast('Subscribed to Chira Juta Studio on YouTube'); return false;" aria-label="YouTube" class="w-9 h-9 rounded-full bg-neutral-900 hover:bg-brand-crimson flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-youtube text-sm"></i>
+            </a>
+            <a href="#tiktok" onclick="showToast('Following @ChiraJuta on TikTok'); return false;" aria-label="TikTok" class="w-9 h-9 rounded-full bg-neutral-900 hover:bg-brand-crimson flex items-center justify-center transition-colors">
+              <i class="fa-brands fa-tiktok text-sm"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Customer Service -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Customer Service</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-400">
+            <li><button onclick="openModal('track-order-modal')" class="hover:text-white transition-colors">Track Your Order</button></li>
+            <li><button onclick="openModal('store-locator-modal')" class="hover:text-white transition-colors">Flagship Store Locator</button></li>
+            <li><button onclick="openSizeGuideDirect()" class="hover:text-white transition-colors">BD / EU Size Chart Guide</button></li>
+            <li><button onclick="showToast('7-Day Size Exchange: Keep box & tags intact for free swap.')" class="hover:text-white transition-colors">7-Day Size Exchange Policy</button></li>
+            <li><button onclick="showToast('6-Month Outsole & Stitching Warranty included on all pairs.')" class="hover:text-white transition-colors">Zero-Tear Sole Warranty</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Flagship Store Hours & Hotline -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Dhaka HQ &amp; Store Hours</h4>
+          <ul class="space-y-2.5 text-xs text-neutral-400">
+            <li class="flex items-start gap-2">
+              <i class="fa-solid fa-location-dot text-brand-crimson mt-0.5"></i>
+              <span>House 42, Road 11, Banani Block F, Dhaka 1213, Bangladesh</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-clock text-brand-crimson"></i>
+              <span>Sat – Thu: 10:00 AM – 9:30 PM<br/>Friday: 2:30 PM – 10:00 PM</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-phone text-brand-crimson"></i>
+              <span class="text-white font-bold">09613-884422 (10 AM – 8 PM)</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-envelope text-brand-crimson"></i>
+              <span>care@chirajuta.com.bd</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Newsletter Signup -->
+        <div>
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Join The Chira Club</h4>
+          <p class="text-xs text-neutral-400 leading-relaxed mb-3">
+            Get early access to limited FATAK drops, Eid collections, and an instant 10% welcome code (<span class="text-white font-bold">CHIRA10</span>).
+          </p>
+          <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2">
+            <input 
+              type="email" 
+              id="newsletter-email"
+              required
+              placeholder="Enter your email address" 
+              class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-3.5 py-2.5 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-brand-crimson"
+            />
+            <button type="submit" class="w-full bg-brand-crimson hover:bg-brand-crimsonDark text-white font-display font-bold text-xs uppercase tracking-wider py-2.5 rounded-lg transition-colors">
+              Subscribe &amp; Unlock 10% Off
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Bar: Copyright & Bangladeshi Payment Badges -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+        <p>&copy; 2026 CHIRA JUTA Footwear Ltd. All Rights Reserved. Dhaka, Bangladesh.</p>
+        
+        <!-- Bangladeshi Payment Method Badges -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] text-neutral-400 mr-1">We Accept:</span>
+          <span class="px-2.5 py-1 rounded bg-[#E2136E] text-white font-extrabold text-[10px] tracking-wide">bKash</span>
+          <span class="px-2.5 py-1 rounded bg-[#F6921E] text-white font-extrabold text-[10px] tracking-wide">Nagad</span>
+          <span class="px-2.5 py-1 rounded bg-[#8C3494] text-white font-extrabold text-[10px] tracking-wide">Rocket</span>
+          <span class="px-2.5 py-1 rounded bg-neutral-800 text-white font-bold text-[10px] border border-neutral-700">VISA</span>
+          <span class="px-2.5 py-1 rounded bg-neutral-800 text-white font-bold text-[10px] border border-neutral-700">Mastercard</span>
+          <span class="px-2.5 py-1 rounded bg-white text-brand-black font-extrabold text-[10px]">COD</span>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- QUICK VIEW MODAL -->
-  <div class="modal-backdrop" id="quickViewModal" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-      <button type="button" class="modal-close" id="closeQuickViewBtn" aria-label="Close">&times;</button>
-      <div class="qv-grid" id="quickViewContent"></div>
+  <!-- ===================================================================== -->
+  <!-- 7. PRODUCT QUICK-VIEW & SIZE SELECTION MODAL                          -->
+  <!-- ===================================================================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative animate-slide-up">
+      <!-- Close Button -->
+      <button onclick="closeModal('product-modal')" aria-label="Close Modal" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-brand-surface hover:bg-brand-black hover:text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="product-modal-body" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Populated dynamically when a product is clicked -->
+      </div>
     </div>
   </div>
 
-  <!-- STORE LOCATOR MODAL -->
-  <div class="modal-backdrop" id="storeLocatorModal" aria-hidden="true">
-    <div class="modal-dialog">
-      <button type="button" class="modal-close" id="closeStoreLocatorBtn" aria-label="Close">&times;</button>
-      <span class="eyebrow">FLAGSHIP OUTLETS</span>
-      <h3>CHIRA JUTA Store Locator</h3>
-      <p class="modal-sub">Visit any experience center for free foot sizing and instant exchanges.</p>
-      <div class="store-list" id="storeList"></div>
+  <!-- ===================================================================== -->
+  <!-- 8A. SLIDE-OUT SHOPPING BAG DRAWER                                     -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/60 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-brand-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-brand-crimson"></i>
+          <h3 class="font-display font-extrabold text-lg uppercase tracking-tight">Shopping Bag</h3>
+          <span id="drawer-cart-count" class="text-xs font-bold bg-brand-surface px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <button onclick="closeDrawer('cart-drawer')" class="w-8 h-8 rounded-full hover:bg-brand-surface flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Free Delivery Progress Bar (Threshold: ৳2,500) -->
+      <div class="bg-brand-surface px-5 py-3 border-b border-brand-border">
+        <p id="free-delivery-msg" class="text-xs font-semibold text-brand-black mb-1.5">
+          Add <span class="text-brand-crimson font-bold">৳2,500</span> more to unlock <span class="font-bold">FREE Nationwide Delivery!</span>
+        </p>
+        <div class="w-full h-2 bg-neutral-200 rounded-full overflow-hidden">
+          <div id="free-delivery-bar" class="h-full bg-brand-crimson transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items Scrollable Area -->
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Cart Footer: Promo Code + Totals + Checkout Button -->
+      <div id="cart-footer" class="border-t border-brand-border p-5 bg-brand-surface space-y-3.5">
+        <!-- Promo Code Box (Supports CHIRA10) -->
+        <div>
+          <div class="flex gap-2">
+            <input 
+              type="text" 
+              id="promo-input" 
+              placeholder="Promo code (try CHIRA10)" 
+              class="flex-1 bg-white border border-brand-border rounded-lg px-3 py-2 text-xs font-bold uppercase tracking-wider focus:outline-none focus:border-brand-black"
+            />
+            <button onclick="applyPromoCode()" class="bg-brand-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-lg transition-colors">
+              Apply
+            </button>
+          </div>
+          <p id="promo-status-msg" class="text-[11px] font-semibold mt-1 hidden"></p>
+        </div>
+
+        <!-- Price Breakdown -->
+        <div class="space-y-1.5 text-xs border-t border-brand-border pt-3">
+          <div class="flex justify-between text-neutral-600">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="font-bold text-brand-black tabular-nums">৳0</span>
+          </div>
+          <div id="cart-discount-row" class="hidden justify-between text-emerald-700 font-semibold">
+            <span>Promo Discount (CHIRA10 - 10%)</span>
+            <span id="cart-discount-amount" class="tabular-nums">-৳0</span>
+          </div>
+          <div class="flex justify-between text-neutral-600">
+            <span>Estimated Delivery</span>
+            <span id="cart-delivery-est" class="font-semibold text-brand-black">Calculated at checkout</span>
+          </div>
+          <div class="flex justify-between text-base font-display font-extrabold text-brand-black pt-2 border-t border-brand-border">
+            <span>Total</span>
+            <span id="cart-total" class="tabular-nums">৳0</span>
+          </div>
+        </div>
+
+        <button onclick="openCheckoutModal()" class="w-full bg-brand-crimson hover:bg-brand-crimsonDark text-white font-display font-bold text-sm uppercase tracking-wider py-3.5 rounded-xl shadow-lg transition-colors flex items-center justify-center gap-2">
+          <span>Proceed to Checkout</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- TRACK ORDER MODAL -->
-  <div class="modal-backdrop" id="trackOrderModal" aria-hidden="true">
-    <div class="modal-dialog">
-      <button type="button" class="modal-close" id="closeTrackOrderBtn" aria-label="Close">&times;</button>
-      <span class="eyebrow">LIVE PARCEL STATUS</span>
-      <h3>Track Your CHIRA JUTA Order</h3>
-      <p class="modal-sub">Enter your Order ID (try demo ID: <strong>CJ-2026-884</strong> or an order you just placed).</p>
-      <form id="trackOrderForm" class="track-form">
-        <input type="text" id="trackOrderInput" placeholder="e.g., CJ-2026-884" value="CJ-2026-884" required />
-        <button type="submit" class="btn btn-primary">Track</button>
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT WISHLIST DRAWER                                             -->
+  <!-- ===================================================================== -->
+  <div id="wishlist-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/60 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-brand-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-heart text-brand-crimson"></i>
+          <h3 class="font-display font-extrabold text-lg uppercase tracking-tight">Saved Wishlist</h3>
+        </div>
+        <button onclick="closeDrawer('wishlist-drawer')" class="w-8 h-8 rounded-full hover:bg-brand-surface flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="wishlist-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8B. BANGLADESHI CHECKOUT & INSTANT ORDER RECEIPT MODAL                -->
+  <!-- ===================================================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative animate-slide-up">
+      <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between sticky top-0 bg-white z-10">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-brand-crimson"></span>
+          <h3 class="font-display font-extrabold text-lg uppercase tracking-tight">Express Bangladesh Checkout</h3>
+        </div>
+        <button onclick="closeModal('checkout-modal')" class="w-8 h-8 rounded-full hover:bg-brand-surface flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="p-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Full Name *</label>
+            <input type="text" id="cust-name" required placeholder="e.g. Tanvir Ahmed" class="w-full border border-brand-border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Bangladesh Phone (+880) *</label>
+            <div class="flex">
+              <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-brand-border bg-brand-surface text-xs font-bold text-neutral-600">+880</span>
+              <input type="tel" id="cust-phone" required pattern="[0-9]{10,11}" placeholder="1711-000000" class="w-full border border-brand-border rounded-r-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-black tabular-nums" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery Area Selector -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Delivery Zone *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer border border-brand-border rounded-xl p-3.5 flex items-center justify-between has-[:checked]:border-brand-black has-[:checked]:bg-brand-surface transition-all">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="delivery-zone" value="dhaka" checked onchange="recalculateCheckoutTotals()" class="accent-brand-crimson w-4 h-4" />
+                <div>
+                  <p class="text-xs font-bold text-brand-black">Inside Dhaka Metro</p>
+                  <p class="text-[11px] text-neutral-500">24–48 Hours Express</p>
+                </div>
+              </div>
+              <span id="dhaka-fee-label" class="text-xs font-extrabold text-brand-black tabular-nums">৳70</span>
+            </label>
+
+            <label class="cursor-pointer border border-brand-border rounded-xl p-3.5 flex items-center justify-between has-[:checked]:border-brand-black has-[:checked]:bg-brand-surface transition-all">
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="delivery-zone" value="outside" onchange="recalculateCheckoutTotals()" class="accent-brand-crimson w-4 h-4" />
+                <div>
+                  <p class="text-xs font-bold text-brand-black">Outside Dhaka (63 Districts)</p>
+                  <p class="text-[11px] text-neutral-500">2–4 Days Steadfast/Pathao</p>
+                </div>
+              </div>
+              <span id="outside-fee-label" class="text-xs font-extrabold text-brand-black tabular-nums">৳130</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Full Address -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Full Delivery Address *</label>
+          <textarea id="cust-address" required rows="2" placeholder="House/Flat no, Road, Block/Area, Thana, District..." class="w-full border border-brand-border rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-brand-black"></textarea>
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Payment Method *</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <label class="cursor-pointer border border-brand-border rounded-xl p-3 text-center has-[:checked]:border-brand-crimson has-[:checked]:bg-red-50/40 transition-all">
+              <input type="radio" name="payment-method" value="Cash on Delivery (COD)" checked class="sr-only" />
+              <i class="fa-solid fa-hand-holding-dollar text-brand-black text-base mb-1"></i>
+              <p class="text-xs font-bold text-brand-black">Cash on Delivery</p>
+            </label>
+
+            <label class="cursor-pointer border border-brand-border rounded-xl p-3 text-center has-[:checked]:border-[#E2136E] has-[:checked]:bg-pink-50/40 transition-all">
+              <input type="radio" name="payment-method" value="bKash" class="sr-only" />
+              <span class="inline-block px-2 py-0.5 rounded bg-[#E2136E] text-white font-extrabold text-[10px] mb-1">bKash</span>
+              <p class="text-xs font-bold text-brand-black">bKash Payment</p>
+            </label>
+
+            <label class="cursor-pointer border border-brand-border rounded-xl p-3 text-center has-[:checked]:border-[#F6921E] has-[:checked]:bg-orange-50/40 transition-all">
+              <input type="radio" name="payment-method" value="Nagad" class="sr-only" />
+              <span class="inline-block px-2 py-0.5 rounded bg-[#F6921E] text-white font-extrabold text-[10px] mb-1">Nagad</span>
+              <p class="text-xs font-bold text-brand-black">Nagad Wallet</p>
+            </label>
+
+            <label class="cursor-pointer border border-brand-border rounded-xl p-3 text-center has-[:checked]:border-brand-black has-[:checked]:bg-brand-surface transition-all">
+              <input type="radio" name="payment-method" value="Debit/Credit Card" class="sr-only" />
+              <i class="fa-regular fa-credit-card text-brand-black text-base mb-1"></i>
+              <p class="text-xs font-bold text-brand-black">Card (VISA/MC)</p>
+            </label>
+          </div>
+        </div>
+
+        <!-- Order Summary Box -->
+        <div class="bg-brand-surface rounded-xl p-4 border border-brand-border space-y-2 text-xs">
+          <div class="flex justify-between">
+            <span class="text-neutral-600">Items Subtotal</span>
+            <span id="chk-subtotal" class="font-bold tabular-nums">৳0</span>
+          </div>
+          <div id="chk-discount-row" class="hidden justify-between text-emerald-700 font-semibold">
+            <span>Promo Discount (CHIRA10)</span>
+            <span id="chk-discount" class="tabular-nums">-৳0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-600">Delivery Charge</span>
+            <span id="chk-delivery" class="font-bold tabular-nums">৳70</span>
+          </div>
+          <div class="flex justify-between text-base font-display font-extrabold text-brand-black pt-2 border-t border-brand-border">
+            <span>Payable Total</span>
+            <span id="chk-total" class="text-brand-crimson tabular-nums">৳0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-brand-black hover:bg-brand-crimson text-white font-display font-bold text-sm uppercase tracking-wider py-4 rounded-xl shadow-lg transition-colors">
+          Confirm Order Now
+        </button>
       </form>
-      <div id="trackOrderResult" class="track-result"></div>
-    </div>
-  </div>
 
-  <!-- WISHLIST DRAWER -->
-  <div class="drawer-backdrop" id="wishlistDrawer" aria-hidden="true">
-    <div class="drawer-panel">
-      <div class="drawer-header">
-        <h3>Saved Wishlist (<span id="drawerWishlistCount">0</span>)</h3>
-        <button type="button" class="modal-close static" id="closeWishlistBtn">&times;</button>
-      </div>
-      <div class="drawer-body" id="wishlistItemsContainer"></div>
-    </div>
-  </div>
-
-  <!-- SHOPPING BAG & CHECKOUT DRAWER -->
-  <div class="drawer-backdrop" id="cartDrawer" aria-hidden="true">
-    <div class="drawer-panel wide">
-      <div class="drawer-header">
-        <h3>Shopping Bag (<span id="drawerCartCount">0</span>)</h3>
-        <button type="button" class="modal-close static" id="closeCartBtn">&times;</button>
-      </div>
-
-      <!-- Free Delivery Progress -->
-      <div class="shipping-progress-box">
-        <p id="shippingProgressText">Add <strong>৳2,500</strong> more for <strong>FREE Nationwide Delivery!</strong></p>
-        <div class="progress-track">
-          <div class="progress-fill" id="shippingProgressFill" style="width: 0%;"></div>
+      <!-- Instant Order Receipt View (Shown after submission) -->
+      <div id="order-receipt-view" class="hidden p-6 sm:p-8 text-center space-y-5">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-circle-check"></i>
         </div>
-      </div>
-
-      <div class="drawer-body" id="cartDrawerBody">
-        <div id="cartItemsList"></div>
-
-        <!-- Promo & Summary -->
-        <div class="cart-summary-box" id="cartSummaryBox">
-          <div class="promo-row">
-            <input type="text" id="promoCodeInput" placeholder="Promo code (try CHIRA10)" />
-            <button type="button" class="btn btn-dark-sm" id="applyPromoBtn">Apply</button>
-          </div>
-          <p class="promo-msg" id="promoMessage"></p>
-
-          <div class="summary-line"><span>Subtotal</span><strong id="summarySubtotal">৳0</strong></div>
-          <div class="summary-line"><span>Promo Discount</span><strong id="summaryDiscount" class="text-green">-৳0</strong></div>
-          <div class="summary-line"><span>Delivery Charge</span><strong id="summaryShipping">৳70</strong></div>
-          <div class="summary-line total"><span>Total Payable</span><strong id="summaryTotal">৳0</strong></div>
-
-          <button type="button" class="btn btn-primary btn-block" id="proceedCheckoutBtn">Proceed to BD Checkout</button>
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">Order Confirmed!</span>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-black mt-1">Thank You For Stepping Tough</h3>
+          <p class="text-xs sm:text-sm text-neutral-500 mt-1">Your Chira Juta parcel is being packed at our Dhaka fulfillment hub.</p>
         </div>
 
-        <!-- Checkout Form (hidden until clicked) -->
-        <form id="bdCheckoutForm" class="checkout-form hidden">
-          <div class="checkout-top">
-            <button type="button" class="back-to-bag-btn" id="backToBagBtn">&larr; Back to Bag</button>
-            <h4>Express Bangladesh Checkout</h4>
+        <div class="bg-brand-surface border border-brand-border rounded-xl p-4 max-w-md mx-auto text-left space-y-2 text-xs">
+          <div class="flex justify-between items-center pb-2 border-b border-brand-border">
+            <span class="text-neutral-500">Order Tracking ID:</span>
+            <div class="flex items-center gap-2">
+              <span id="receipt-order-id" class="font-display font-extrabold text-sm text-brand-crimson">CJ-2026-901</span>
+              <button onclick="copyOrderId()" class="text-neutral-500 hover:text-brand-black" title="Copy Order ID">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
           </div>
-
-          <label>Full Name *
-            <input type="text" id="custName" placeholder="e.g., Tanvir Ahmed" required />
-          </label>
-
-          <label>Mobile Number (BD) *
-            <input type="tel" id="custPhone" placeholder="e.g., 01712345678" pattern="01[3-9][0-9]{8}" required />
-          </label>
-
-          <label>Delivery Zone *
-            <select id="deliveryZone">
-              <option value="dhaka">Inside Dhaka City (৳70 — Free over ৳2,500)</option>
-              <option value="outside">Outside Dhaka / Nationwide (৳130 — Free over ৳2,500)</option>
-            </select>
-          </label>
-
-          <label>Full Delivery Address *
-            <textarea id="custAddress" rows="2" placeholder="House, Road, Block, Area, District" required></textarea>
-          </label>
-
-          <div class="payment-method-group">
-            <span>Payment Method *</span>
-            <label class="radio-card"><input type="radio" name="payMethod" value="Cash on Delivery (COD)" checked /> Cash on Delivery (COD)</label>
-            <label class="radio-card"><input type="radio" name="payMethod" value="bKash Merchant Payment" /> bKash (Instant Checkout)</label>
-            <label class="radio-card"><input type="radio" name="payMethod" value="Nagad Merchant Payment" /> Nagad (Instant Checkout)</label>
-            <label class="radio-card"><input type="radio" name="payMethod" value="VISA / Mastercard" /> Credit / Debit Card</label>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Recipient:</span>
+            <span id="receipt-name" class="font-bold text-brand-black"></span>
           </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Payment Method:</span>
+            <span id="receipt-payment" class="font-bold text-brand-black"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-500">Total Amount:</span>
+            <span id="receipt-total" class="font-extrabold text-brand-black tabular-nums"></span>
+          </div>
+        </div>
 
-          <button type="submit" class="btn btn-primary btn-block">Confirm Order (<span id="checkoutConfirmTotal">৳0</span>)</button>
-        </form>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="trackNewlyCreatedOrder()" class="bg-brand-crimson hover:bg-brand-crimsonDark text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-lg transition-colors">
+            Track This Order Live
+          </button>
+          <button onclick="closeModal('checkout-modal')" class="bg-brand-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider px-5 py-3 rounded-lg transition-colors">
+            Continue Shopping
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- ===================================================================== -->
+  <!-- 1A. STORE LOCATOR MODAL (BANANI, DHANMONDI, UTTARA, MIRPUR, CTG)      -->
+  <!-- ===================================================================== -->
+  <div id="store-locator-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-slide-up">
+      <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between sticky top-0 bg-white z-10">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-store text-brand-crimson"></i>
+          <h3 class="font-display font-extrabold text-lg uppercase tracking-tight">CHIRA JUTA Flagship Stores</h3>
+        </div>
+        <button onclick="closeModal('store-locator-modal')" class="w-8 h-8 rounded-full hover:bg-brand-surface flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
-  <script src="js/app.js"></script>
+      <div class="p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-neutral-600">
+          Visit any of our 5 flagship experience centers across Dhaka &amp; Chattogram for free foot-sizing scans and instant 7-day size exchanges.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Store 1 -->
+          <div class="border border-brand-border rounded-xl p-4 hover:border-brand-black transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-brand-crimson text-white px-2 py-0.5 rounded">Flagship HQ</span>
+              <span class="text-[11px] font-semibold text-emerald-700">Open Now</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-brand-black mt-2">Banani Road 11 Flagship</h4>
+            <p class="text-xs text-neutral-600 mt-1">House 42, Road 11, Block F, Banani, Dhaka 1213</p>
+            <p class="text-xs font-semibold text-brand-black mt-2"><i class="fa-solid fa-phone text-brand-crimson mr-1.5"></i>+880 1711-223344</p>
+          </div>
+
+          <!-- Store 2 -->
+          <div class="border border-brand-border rounded-xl p-4 hover:border-brand-black transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-brand-black text-white px-2 py-0.5 rounded">Dhaka South</span>
+              <span class="text-[11px] font-semibold text-emerald-700">Open Now</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-brand-black mt-2">Dhanmondi Satmasjid Road</h4>
+            <p class="text-xs text-neutral-600 mt-1">Plot 78, Satmasjid Road (Beside Abahani Field), Dhanmondi, Dhaka</p>
+            <p class="text-xs font-semibold text-brand-black mt-2"><i class="fa-solid fa-phone text-brand-crimson mr-1.5"></i>+880 1711-223355</p>
+          </div>
+
+          <!-- Store 3 -->
+          <div class="border border-brand-border rounded-xl p-4 hover:border-brand-black transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-brand-black text-white px-2 py-0.5 rounded">Dhaka North</span>
+              <span class="text-[11px] font-semibold text-emerald-700">Open Now</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-brand-black mt-2">Uttara Sector 7 Experience Store</h4>
+            <p class="text-xs text-neutral-600 mt-1">House 19, Sonargaon Janapath, Sector 7, Uttara, Dhaka</p>
+            <p class="text-xs font-semibold text-brand-black mt-2"><i class="fa-solid fa-phone text-brand-crimson mr-1.5"></i>+880 1711-223366</p>
+          </div>
+
+          <!-- Store 4 -->
+          <div class="border border-brand-border rounded-xl p-4 hover:border-brand-black transition-colors">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-brand-black text-white px-2 py-0.5 rounded">Dhaka West</span>
+              <span class="text-[11px] font-semibold text-emerald-700">Open Now</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-brand-black mt-2">Mirpur 10 Roundabout Outlet</h4>
+            <p class="text-xs text-neutral-600 mt-1">124 Begum Rokeya Sarani, Mirpur 10, Dhaka 1216</p>
+            <p class="text-xs font-semibold text-brand-black mt-2"><i class="fa-solid fa-phone text-brand-crimson mr-1.5"></i>+880 1711-223377</p>
+          </div>
+
+          <!-- Store 5 -->
+          <div class="border border-brand-border rounded-xl p-4 hover:border-brand-black transition-colors md:col-span-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-brand-crimson text-white px-2 py-0.5 rounded">Port City Flagship</span>
+              <span class="text-[11px] font-semibold text-emerald-700">Open Now</span>
+            </div>
+            <h4 class="font-display font-bold text-base text-brand-black mt-2">Chattogram GEC Circle Flagship</h4>
+            <p class="text-xs text-neutral-600 mt-1">CDA Avenue, East Nasirabad (GEC Mor), Chattogram 4000</p>
+            <p class="text-xs font-semibold text-brand-black mt-2"><i class="fa-solid fa-phone text-brand-crimson mr-1.5"></i>+880 1711-223388</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1B. INTERACTIVE TRACK ORDER MODAL (SUPPORTS DEMO ID 'CJ-2026-884')    -->
+  <!-- ===================================================================== -->
+  <div id="track-order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl relative animate-slide-up overflow-hidden">
+      <div class="px-6 py-4 border-b border-brand-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-truck-fast text-brand-crimson"></i>
+          <h3 class="font-display font-extrabold text-lg uppercase tracking-tight">Track Your Parcel</h3>
+        </div>
+        <button onclick="closeModal('track-order-modal')" class="w-8 h-8 rounded-full hover:bg-brand-surface flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5">Enter Order ID</label>
+          <div class="flex gap-2">
+            <input 
+              type="text" 
+              id="track-order-input" 
+              value="CJ-2026-884"
+              placeholder="e.g. CJ-2026-884" 
+              class="flex-1 border border-brand-border rounded-lg px-3.5 py-2.5 text-sm font-bold uppercase focus:outline-none focus:border-brand-black"
+            />
+            <button onclick="lookupOrderTracking()" class="bg-brand-black hover:bg-brand-crimson text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-lg transition-colors">
+              Track
+            </button>
+          </div>
+          <p class="text-[11px] text-neutral-500 mt-1.5">Try demo ID <button type="button" onclick="document.getElementById('track-order-input').value='CJ-2026-884'; lookupOrderTracking();" class="font-bold text-brand-crimson underline">CJ-2026-884</button> or your newly placed Order ID.</p>
+        </div>
+
+        <!-- Tracking Result Timeline -->
+        <div id="tracking-result-box" class="bg-brand-surface border border-brand-border rounded-xl p-4 space-y-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER                                          -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. PRODUCT CATALOG & STORE DATA (12 AUTHENTIC BANGLADESHI FOOTWEAR ITEMS)
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 'cj-01',
+        sku: 'CJ-FTK-101',
+        name: 'FATAK Raw-Edge Street High-Top',
+        subBrand: 'FATAK',
+        category: 'Sneakers',
+        gender: 'Men',
+        isStreet: true,
+        isNew: true,
+        isBestSeller: true,
+        price: 3290,
+        originalPrice: 3890,
+        rating: 4.9,
+        reviews: 142,
+        colors: [
+          { name: 'Jet Black / Crimson', hex: '#111111' },
+          { name: 'Off-White Raw', hex: '#EAE6DF' }
+        ],
+        sizes: [39, 40, 41, 42, 43, 44],
+        image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85',
+        material: '16oz Heavy-Duty Distressed Duck Canvas + Vulcanized Gum Outsole',
+        description: 'Our signature FATAK high-top engineered with triple-stitched raw canvas edges that fray intentionally with character while the sole stays indestructible.'
+      },
+      {
+        id: 'cj-02',
+        sku: 'CJ-TLI-204',
+        name: 'TALI Savar Full-Grain Oxford',
+        subBrand: 'TALI',
+        category: 'Formal Shoes',
+        gender: 'Men',
+        isStreet: false,
+        isNew: false,
+        isBestSeller: true,
+        price: 4890,
+        originalPrice: 5750,
+        rating: 4.8,
+        reviews: 98,
+        colors: [
+          { name: 'Espresso Burnished', hex: '#3B2314' },
+          { name: 'Obsidian Black', hex: '#111111' }
+        ],
+        sizes: [39, 40, 41, 42, 43, 44],
+        image: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=85',
+        material: '100% Full-Grain Bangladeshi Crust Leather + Blake-Stitched Sole',
+        description: 'Hand-burnished in Dhaka using export-grade Savar crust leather. Features memory-foam arch support for 12-hour executive comfort.'
+      },
+      {
+        id: 'cj-03',
+        sku: 'CJ-DUR-309',
+        name: 'DOUR Hatirjheel Nitro Runner',
+        subBrand: 'DOUR',
+        category: 'Sneakers',
+        gender: 'Men',
+        isStreet: false,
+        isNew: true,
+        isBestSeller: true,
+        price: 2790,
+        originalPrice: 3490,
+        rating: 4.7,
+        reviews: 215,
+        colors: [
+          { name: 'Crimson / Onyx', hex: '#D9232E' },
+          { name: 'Triple Black', hex: '#18181B' }
+        ],
+        sizes: [39, 40, 41, 42, 43, 44],
+        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85',
+        material: 'Engineered Aero-Knit Mesh + High-Rebound Nitrogen EVA Midsole',
+        description: 'Featherlight daily trainer built for morning runs and humid Dhaka commutes. Anti-slip wet-grip rubber pods.'
+      },
+      {
+        id: 'cj-04',
+        sku: 'CJ-LUX-402',
+        name: 'CHIRA LUXE Gulshan Sculpted Mule',
+        subBrand: 'CHIRA LUXE',
+        category: "Women's Collection",
+        gender: 'Women',
+        isStreet: false,
+        isNew: true,
+        isBestSeller: true,
+        price: 2390,
+        originalPrice: 2890,
+        rating: 4.9,
+        reviews: 87,
+        colors: [
+          { name: 'Ruby Crimson', hex: '#D9232E' },
+          { name: 'Champagne Nude', hex: '#D6C2B2' }
+        ],
+        sizes: [36, 37, 38, 39, 40, 41],
+        image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=85',
+        material: 'Supple Microfiber Suede + 55mm Architectural Block Heel',
+        description: 'Effortless day-to-evening elegance with a double-padded footbed that eliminates heel fatigue during festive celebrations.'
+      },
+      {
+        id: 'cj-05',
+        sku: 'CJ-TLI-218',
+        name: 'TALI Hand-Stitched Penny Loafer',
+        subBrand: 'TALI',
+        category: 'Loafers',
+        gender: 'Men',
+        isStreet: false,
+        isNew: false,
+        isBestSeller: true,
+        price: 3990,
+        originalPrice: 4690,
+        rating: 4.8,
+        reviews: 76,
+        colors: [
+          { name: 'Cognac Tan', hex: '#8B4513' },
+          { name: 'Midnight Black', hex: '#111111' }
+        ],
+        sizes: [39, 40, 41, 42, 43],
+        image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&q=85',
+        material: 'Soft Milled Calf Leather + Flexible TPR Driving Sole',
+        description: 'Classic moccasin construction that molds to your foot from day one. Ideal for smart-casual Fridays and wedding receptions.'
+      },
+      {
+        id: 'cj-06',
+        sku: 'CJ-FTK-115',
+        name: 'FATAK Monsoon Hydro-Slide',
+        subBrand: 'FATAK',
+        category: 'Sandals & Slides',
+        gender: 'Men',
+        isStreet: true,
+        isNew: false,
+        isBestSeller: false,
+        price: 1290,
+        originalPrice: 1590,
+        rating: 4.6,
+        reviews: 310,
+        colors: [
+          { name: 'Stealth Black / Red', hex: '#111111' },
+          { name: 'Concrete Grey', hex: '#737373' }
+        ],
+        sizes: [39, 40, 41, 42, 43, 44],
+        image: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=800&q=85',
+        material: 'Dual-Density Waterproof EVA + Deep Hydro-Channel Tread',
+        description: 'Zero water absorption and instant-dry padded strap. Built to conquer flooded monsoon lanes without slipping.'
+      },
+      {
+        id: 'cj-07',
+        sku: 'CJ-TLI-230',
+        name: 'TALI Chukka Heritage Leather Boot',
+        subBrand: 'TALI',
+        category: 'Boots',
+        gender: 'Men',
+        isStreet: false,
+        isNew: true,
+        isBestSeller: false,
+        price: 6490,
+        originalPrice: 7690,
+        rating: 4.9,
+        reviews: 54,
+        colors: [
+          { name: 'Saddle Brown', hex: '#5C3317' },
+          { name: 'Charcoal Black', hex: '#1F1F1F' }
+        ],
+        sizes: [40, 41, 42, 43, 44],
+        image: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=85',
+        material: 'Oil-Pullup Waterproof Leather + Goodyear-Welted Lug Outsole',
+        description: 'Rugged ankle boot crafted for northern winter trips to Sylhet and Sajek as well as daily urban wear.'
+      },
+      {
+        id: 'cj-08',
+        sku: 'CJ-LUX-419',
+        name: 'CHIRA LUXE Banani Knit Slip-On',
+        subBrand: 'CHIRA LUXE',
+        category: "Women's Collection",
+        gender: 'Women',
+        isStreet: false,
+        isNew: false,
+        isBestSeller: true,
+        price: 2190,
+        originalPrice: 2590,
+        rating: 4.8,
+        reviews: 129,
+        colors: [
+          { name: 'Blush Rose', hex: '#E5A9A9' },
+          { name: 'Jet Black', hex: '#111111' }
+        ],
+        sizes: [36, 37, 38, 39, 40],
+        image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=85',
+        material: 'Breathable 3D Stretch Knit + CloudFoam Cushion Insole',
+        description: 'Ultra-lightweight everyday walking sneaker designed for women on the move across university campuses and offices.'
+      },
+      {
+        id: 'cj-09',
+        sku: 'CJ-FTK-128',
+        name: 'FATAK Distressed Low-Top Court',
+        subBrand: 'FATAK',
+        category: 'Sneakers',
+        gender: 'Men',
+        isStreet: true,
+        isNew: true,
+        isBestSeller: false,
+        price: 2990,
+        originalPrice: 3690,
+        rating: 4.7,
+        reviews: 88,
+        colors: [
+          { name: 'Vintage Chalk / Red', hex: '#F3F0E6' },
+          { name: 'Washed Black', hex: '#262626' }
+        ],
+        sizes: [39, 40, 41, 42, 43, 44],
+        image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=85',
+        material: 'Washed Suede Overlays + Pre-Aged Vulcanized Cup Sole',
+        description: 'Retro 90s skate court silhouette finished with hand-brushed distressed foxing tape and reinforced toe cap.'
+      },
+      {
+        id: 'cj-10',
+        sku: 'CJ-DUR-322',
+        name: 'DOUR Junior Velocity Velcro',
+        subBrand: 'DOUR',
+        category: 'Sneakers',
+        gender: 'Kids',
+        isStreet: false,
+        isNew: true,
+        isBestSeller: false,
+        price: 1690,
+        originalPrice: 1990,
+        rating: 4.9,
+        reviews: 64,
+        colors: [
+          { name: 'Crimson / White', hex: '#D9232E' },
+          { name: 'Navy / Volt', hex: '#1E3A8A' }
+        ],
+        sizes: [30, 31, 32, 33, 34, 35],
+        image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=85',
+        material: 'Scuff-Proof Toe Bumper + Easy-Lock Dual Velcro Straps',
+        description: 'Built to survive playground football and school PT classes with reinforced scuff guards and non-marking soles.'
+      },
+      {
+        id: 'cj-11',
+        sku: 'CJ-TLI-245',
+        name: 'TALI Cross-Strap Leather Sandal',
+        subBrand: 'TALI',
+        category: 'Sandals & Slides',
+        gender: 'Men',
+        isStreet: false,
+        isNew: false,
+        isBestSeller: true,
+        price: 2290,
+        originalPrice: 2690,
+        rating: 4.7,
+        reviews: 173,
+        colors: [
+          { name: 'Dark Tan', hex: '#7C3F1D' },
+          { name: 'Classic Black', hex: '#111111' }
+        ],
+        sizes: [39, 40, 41, 42, 43, 44],
+        image: 'https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=800&q=85',
+        material: 'Full-Grain Leather Straps + Suede-Lined Anatomical Footbed',
+        description: 'A Bangladeshi wardrobe staple for Panjabi & casual wear—breathable, sweat-resistant footbed with durable PU sole.'
+      },
+      {
+        id: 'cj-12',
+        sku: 'CJ-LUX-433',
+        name: 'CHIRA LUXE Metallic Strap Sandal',
+        subBrand: 'CHIRA LUXE',
+        category: 'Sandals & Slides',
+        gender: 'Women',
+        isStreet: false,
+        isNew: false,
+        isBestSeller: false,
+        price: 1890,
+        originalPrice: 2390,
+        rating: 4.6,
+        reviews: 92,
+        colors: [
+          { name: 'Antique Gold', hex: '#C5A059' },
+          { name: 'Onyx Black', hex: '#111111' }
+        ],
+        sizes: [36, 37, 38, 39, 40],
+        image: 'https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=800&q=85',
+        material: 'Metallic Vegan Leather + Anti-Slip Resin Outsole',
+        description: 'Minimalist T-strap flat sandal crafted for effortless pairing with both sarees and everyday kurtis.'
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', label: 'All Footwear', image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=400&q=80' },
+      { id: 'Sneakers', label: 'Sneakers', image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=400&q=80' },
+      { id: 'Formal Shoes', label: 'Formal Shoes', image: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=400&q=80' },
+      { id: 'Loafers', label: 'Loafers', image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=400&q=80' },
+      { id: 'Sandals & Slides', label: 'Sandals & Slides', image: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=400&q=80' },
+      { id: 'Boots', label: 'Boots', image: 'https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=400&q=80' },
+      { id: "Women's Collection", label: "Women's Collection", image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=400&q=80' }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      category: 'all',
+      subBrand: 'all',
+      gender: 'all',
+      quickTab: 'all', // 'all' | 'new' | 'bestseller' | 'under2500' | 'sale'
+      searchQuery: '',
+      sortBy: 'featured',
+      cart: [], // { productId, size, color, qty }
+      wishlist: ['cj-01', 'cj-02'], // Pre-seeded with 2 favorites for rich UX
+      promoApplied: false,
+      currentSlide: 0,
+      orders: {
+        'CJ-2026-884': {
+          id: 'CJ-2026-884',
+          customer: 'Rafiul Islam (Demo Order)',
+          date: 'Dec 12, 2026',
+          status: 'Out for Delivery in Dhaka',
+          payment: 'Cash on Delivery (COD)',
+          total: 3290,
+          steps: [
+            { title: 'Order Placed & Verified', time: 'Dec 12, 11:20 AM', done: true },
+            { title: 'Quality Checked at Savar / Banani Hub', time: 'Dec 12, 04:45 PM', done: true },
+            { title: 'Handed to Pathao Express Rider', time: 'Dec 13, 09:15 AM', done: true },
+            { title: 'Delivered to Doorstep', time: 'Expected Today by 6:00 PM', done: false }
+          ]
+        }
+      },
+      lastCreatedOrderId: 'CJ-2026-884'
+    };
+
+    // Modal temporary selection state
+    let activeModalProduct = null;
+    let selectedModalSize = null;
+    let selectedModalColor = null;
+
+    // =========================================================================
+    // 3. INITIALIZATION & HERO CAROUSEL
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryStrip();
+      renderProducts();
+      updateWishlistUI();
+      updateCartUI();
+      lookupOrderTracking();
+      startHeroAutoplay();
+    });
+
+    let heroInterval = null;
+    function startHeroAutoplay() {
+      heroInterval = setInterval(() => {
+        nextHeroSlide();
+      }, 6000);
+    }
+
+    function goToHeroSlide(index) {
+      state.currentSlide = index;
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.hero-dot');
+
+      slides.forEach((slide, idx) => {
+        if (idx === index) {
+          slide.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+          slide.classList.add('opacity-100', 'z-10');
+        } else {
+          slide.classList.remove('opacity-100', 'z-10');
+          slide.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+        }
+      });
+
+      dots.forEach((dot, idx) => {
+        if (idx === index) {
+          dot.classList.remove('w-3', 'bg-white/40');
+          dot.classList.add('w-8', 'bg-brand-crimson');
+        } else {
+          dot.classList.remove('w-8', 'bg-brand-crimson');
+          dot.classList.add('w-3', 'bg-white/40');
+        }
+      });
+
+      clearInterval(heroInterval);
+      startHeroAutoplay();
+    }
+
+    function nextHeroSlide() {
+      goToHeroSlide((state.currentSlide + 1) % 3);
+    }
+
+    function prevHeroSlide() {
+      goToHeroSlide((state.currentSlide - 1 + 3) % 3);
+    }
+
+    // =========================================================================
+    // 4. CATEGORY STRIP & FILTERING LOGIC
+    // =========================================================================
+    function renderCategoryStrip() {
+      const container = document.getElementById('category-strip');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = state.category === cat.id;
+        return `
+          <button 
+            onclick="selectCategory('${cat.id.replace(/'/g, "\\'")}')"
+            class="group text-left rounded-xl p-2.5 border transition-all ${
+              isActive 
+                ? 'border-brand-crimson bg-red-50/40 ring-2 ring-brand-crimson/20' 
+                : 'border-brand-border bg-brand-surface hover:border-brand-black hover:bg-white'
+            }"
+          >
+            <div class="aspect-square rounded-lg overflow-hidden bg-white mb-2.5">
+              <img 
+                src="${cat.image}" 
+                onerror="this.src='https://placehold.co/300x300/111111/FFFFFF?text=${encodeURIComponent(cat.label)}'"
+                alt="${cat.label}" 
+                class="w-full h-full object-cover product-img-zoom"
+              />
+            </div>
+            <p class="font-display font-bold text-xs text-center truncate ${isActive ? 'text-brand-crimson' : 'text-brand-black'}">
+              ${cat.label}
+            </p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function scrollToCatalog() {
+      const el = document.getElementById('catalog-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function selectCategory(catId) {
+      state.category = catId;
+      state.gender = 'all';
+      renderCategoryStrip();
+      renderProducts();
+      scrollToCatalog();
+    }
+
+    function filterBySubBrand(brandName) {
+      state.subBrand = state.subBrand === brandName ? 'all' : brandName;
+      renderProducts();
+      scrollToCatalog();
+      if (state.subBrand !== 'all') {
+        showToast(`Filtered by sub-brand: ${brandName}`);
+      }
+    }
+
+    function filterFromHero(cat, subBrand) {
+      state.category = cat === 'Street' ? 'all' : cat;
+      state.subBrand = subBrand;
+      state.quickTab = 'all';
+      state.gender = 'all';
+      renderCategoryStrip();
+      renderProducts();
+      scrollToCatalog();
+    }
+
+    function filterFromNav(target) {
+      // Update active nav border
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === target) {
+          btn.classList.add('border-brand-crimson', 'text-brand-black');
+          btn.classList.remove('border-transparent', 'text-neutral-700');
+        } else {
+          btn.classList.remove('border-brand-crimson', 'text-brand-black');
+          btn.classList.add('border-transparent', 'text-neutral-700');
+        }
+      });
+
+      state.category = 'all';
+      state.subBrand = 'all';
+      state.gender = 'all';
+      state.quickTab = 'all';
+
+      if (target === 'new') state.quickTab = 'new';
+      else if (target === 'sale') state.quickTab = 'sale';
+      else if (target === 'Men' || target === 'Women' || target === 'Kids') state.gender = target;
+      else if (target === 'Street') state.subBrand = 'FATAK';
+
+      updateQuickTabButtons();
+      renderCategoryStrip();
+      renderProducts();
+      scrollToCatalog();
+    }
+
+    function setQuickTab(tab) {
+      state.quickTab = tab;
+      updateQuickTabButtons();
+      renderProducts();
+    }
+
+    function updateQuickTabButtons() {
+      document.querySelectorAll('.quick-tab').forEach(btn => {
+        const isSelected = btn.dataset.tab === state.quickTab;
+        if (isSelected) {
+          btn.className = 'quick-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all bg-brand-black text-white shadow-xs';
+        } else if (btn.dataset.tab === 'sale') {
+          btn.className = 'quick-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all bg-brand-surface text-brand-crimson hover:bg-red-50 border border-red-200';
+        } else {
+          btn.className = 'quick-tab px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all bg-brand-surface text-neutral-700 hover:bg-neutral-200';
+        }
+      });
+    }
+
+    function handleSearch(query) {
+      state.searchQuery = query.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      }
+      // Keep desktop & mobile search inputs synced
+      const dInput = document.getElementById('desktop-search-input');
+      const mInput = document.getElementById('mobile-search-input');
+      if (dInput && dInput.value !== query) dInput.value = query;
+      if (mInput && mInput.value !== query) mInput.value = query;
+
+      renderProducts();
+    }
+
+    function clearSearch() {
+      handleSearch('');
+    }
+
+    function handleSort(sortVal) {
+      state.sortBy = sortVal;
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      state.category = 'all';
+      state.subBrand = 'all';
+      state.gender = 'all';
+      state.quickTab = 'all';
+      state.searchQuery = '';
+      state.sortBy = 'featured';
+      document.getElementById('desktop-search-input').value = '';
+      document.getElementById('mobile-search-input').value = '';
+      document.getElementById('sort-select').value = 'featured';
+      updateQuickTabButtons();
+      renderCategoryStrip();
+      renderProducts();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-nav-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 5. RENDER MAIN PRODUCT CATALOG
+    // =========================================================================
+    function formatBDT(amount) {
+      return '৳' + amount.toLocaleString('en-IN');
+    }
+
+    function getDiscountPercent(price, original) {
+      if (!original || original <= price) return 0;
+      return Math.round(((original - price) / original) * 100);
+    }
+
+    function renderProducts() {
+      let filtered = PRODUCTS.filter(p => {
+        if (state.category !== 'all' && p.category !== state.category) return false;
+        if (state.subBrand !== 'all' && p.subBrand !== state.subBrand) return false;
+        if (state.gender !== 'all' && p.gender !== state.gender) return false;
+
+        if (state.quickTab === 'new' && !p.isNew) return false;
+        if (state.quickTab === 'bestseller' && !p.isBestSeller) return false;
+        if (state.quickTab === 'under2500' && p.price >= 2500) return false;
+        if (state.quickTab === 'sale' && getDiscountPercent(p.price, p.originalPrice) < 15) return false;
+
+        if (state.searchQuery) {
+          const hay = `${p.name} ${p.subBrand} ${p.category} ${p.gender} ${p.sku}`.toLowerCase();
+          if (!hay.includes(state.searchQuery)) return false;
+        }
+        return true;
+      });
+
+      // Sorting
+      if (state.sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === 'discount') {
+        filtered.sort((a, b) => getDiscountPercent(b.price, b.originalPrice) - getDiscountPercent(a.price, a.originalPrice));
+      }
+
+      // Update Heading & Pills
+      const heading = document.getElementById('catalog-heading');
+      if (state.subBrand !== 'all') heading.textContent = `${state.subBrand} Collection`;
+      else if (state.category !== 'all') heading.textContent = state.category;
+      else if (state.gender !== 'all') heading.textContent = `${state.gender}'s Footwear`;
+      else heading.textContent = 'All Footwear';
+
+      document.getElementById('product-count').textContent = filtered.length;
+
+      // Active Filter Pills
+      const pillsContainer = document.getElementById('active-filter-pills');
+      let pillsHTML = '';
+      if (state.subBrand !== 'all') {
+        pillsHTML += `<span class="inline-flex items-center gap-1.5 bg-brand-black text-white text-[11px] font-bold px-3 py-1.5 rounded-full">
+          Brand: ${state.subBrand}
+          <button onclick="filterBySubBrand('${state.subBrand}')" class="hover:text-brand-crimson"><i class="fa-solid fa-xmark"></i></button>
+        </span>`;
+      }
+      if (state.category !== 'all') {
+        pillsHTML += `<span class="inline-flex items-center gap-1.5 bg-brand-crimson text-white text-[11px] font-bold px-3 py-1.5 rounded-full">
+          ${state.category}
+          <button onclick="selectCategory('all')" class="hover:text-black"><i class="fa-solid fa-xmark"></i></button>
+        </span>`;
+      }
+      pillsContainer.innerHTML = pillsHTML;
+
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-catalog-state');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(product => {
+        const discount = getDiscountPercent(product.price, product.originalPrice);
+        const isWishlisted = state.wishlist.includes(product.id);
+
+        return `
+          <article class="group bg-white rounded-2xl border border-brand-border hover:border-brand-black shadow-card hover:shadow-card-hover transition-all duration-300 flex flex-col overflow-hidden">
+            <!-- Image Container -->
+            <div class="relative aspect-[4/3] bg-brand-surface overflow-hidden cursor-pointer" onclick="openProductModal('${product.id}')">
+              <img 
+                src="${product.image}" 
+                onerror="this.src='https://placehold.co/600x450/F7F7F7/111111?text=${encodeURIComponent(product.name)}'"
+                alt="${product.name}" 
+                class="w-full h-full object-cover product-img-zoom"
+              />
+
+              <!-- Top-Left Badges -->
+              <div class="absolute top-3 left-3 flex flex-col gap-1.5">
+                ${discount > 0 ? `<span class="bg-brand-crimson text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded">-${discount}%</span>` : ''}
+                ${product.isNew ? `<span class="bg-brand-black text-white text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded">NEW</span>` : ''}
+              </div>
+
+              <!-- Top-Right Quick Wishlist Heart -->
+              <button 
+                onclick="event.stopPropagation(); toggleWishlist('${product.id}')" 
+                aria-label="Save to Wishlist"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white shadow-sm flex items-center justify-center transition-transform active:scale-90"
+              >
+                <i class="${isWishlisted ? 'fa-solid fa-heart text-brand-crimson' : 'fa-regular fa-heart text-brand-black'} text-sm"></i>
+              </button>
+
+              <!-- Bottom Sub-Brand Tag -->
+              <span class="absolute bottom-2.5 left-3 bg-white/95 backdrop-blur-xs text-brand-black text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded border border-brand-border">
+                ${product.subBrand}
+              </span>
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <div class="flex items-center justify-between text-[11px] text-neutral-500 mb-1">
+                  <span>${product.category} • ${product.gender}</span>
+                  <span class="flex items-center gap-1 font-semibold text-brand-black">
+                    <i class="fa-solid fa-star text-amber-400 text-[10px]"></i>
+                    ${product.rating} <span class="text-neutral-400">(${product.reviews})</span>
+                  </span>
+                </div>
+
+                <h3 onclick="openProductModal('${product.id}')" class="font-display font-bold text-sm sm:text-base text-brand-black group-hover:text-brand-crimson transition-colors cursor-pointer line-clamp-1">
+                  ${product.name}
+                </h3>
+
+                <!-- Color Swatches -->
+                <div class="flex items-center gap-1.5 mt-2">
+                  ${product.colors.map(c => `
+                    <span title="${c.name}" class="w-3.5 h-3.5 rounded-full border border-neutral-300 inline-block" style="background-color: ${c.hex}"></span>
+                  `).join('')}
+                  <span class="text-[11px] text-neutral-400 ml-1">${product.colors.length} colors</span>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-brand-border">
+                <!-- Price Row -->
+                <div class="flex items-baseline gap-2 mb-3">
+                  <span class="font-display font-extrabold text-base sm:text-lg text-brand-black tabular-nums">${formatBDT(product.price)}</span>
+                  ${product.originalPrice > product.price ? `<span class="text-xs text-neutral-400 line-through tabular-nums">${formatBDT(product.originalPrice)}</span>` : ''}
+                </div>
+
+                <!-- Action CTA -->
+                <button 
+                  onclick="openProductModal('${product.id}')" 
+                  class="w-full bg-brand-surface hover:bg-brand-black text-brand-black hover:text-white border border-brand-border hover:border-brand-black font-display font-bold text-xs uppercase tracking-wider py-2.5 rounded-lg transition-all flex items-center justify-center gap-2"
+                >
+                  <span>Select Size / Quick View</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. PRODUCT QUICK-VIEW & SIZE SELECTION MODAL
+    // =========================================================================
+    function openProductModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      activeModalProduct = product;
+      selectedModalSize = product.sizes[Math.floor(product.sizes.length / 2)]; // Default middle size e.g., 41
+      selectedModalColor = product.colors[0].name;
+
+      const discount = getDiscountPercent(product.price, product.originalPrice);
+
+      const modalBody = document.getElementById('product-modal-body');
+      modalBody.innerHTML = `
+        <!-- Left Image Column -->
+        <div class="bg-brand-surface p-6 sm:p-8 flex flex-col justify-between">
+          <div class="relative aspect-square rounded-xl overflow-hidden bg-white border border-brand-border">
+            <img 
+              src="${product.image}" 
+              onerror="this.src='https://placehold.co/600x600/F7F7F7/111111?text=${encodeURIComponent(product.name)}'"
+              alt="${product.name}" 
+              class="w-full h-full object-cover"
+            />
+            ${discount > 0 ? `<span class="absolute top-3 left-3 bg-brand-crimson text-white text-xs font-extrabold px-2.5 py-1 rounded">SAVE ${discount}%</span>` : ''}
+          </div>
+          <div class="mt-4 bg-white rounded-xl p-3.5 border border-brand-border text-xs space-y-1">
+            <p class="font-bold text-brand-black uppercase tracking-wider text-[11px]"><i class="fa-solid fa-layer-group text-brand-crimson mr-1.5"></i>Material &amp; Outsole Spec</p>
+            <p class="text-neutral-600 leading-relaxed">${product.material}</p>
+          </div>
+        </div>
+
+        <!-- Right Details & Size Selection Column -->
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <span class="bg-brand-black text-white text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded">${product.subBrand}</span>
+              <span class="text-xs font-semibold text-neutral-400">SKU: ${product.sku}</span>
+            </div>
+
+            <div>
+              <h3 class="font-display font-extrabold text-xl sm:text-2xl text-brand-black leading-snug">${product.name}</h3>
+              <div class="flex items-center gap-2 mt-1.5 text-xs">
+                <span class="text-amber-400"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                <span class="font-bold text-brand-black">${product.rating}</span>
+                <span class="text-neutral-400">(${product.reviews} Verified BD Reviews)</span>
+              </div>
+            </div>
+
+            <!-- Price -->
+            <div class="flex items-baseline gap-3 pb-3 border-b border-brand-border">
+              <span class="font-display font-extrabold text-2xl sm:text-3xl text-brand-crimson tabular-nums">${formatBDT(product.price)}</span>
+              ${product.originalPrice > product.price ? `<span class="text-sm text-neutral-400 line-through tabular-nums">${formatBDT(product.originalPrice)}</span>` : ''}
+              <span class="text-[11px] font-semibold text-emerald-700 ml-auto">In Stock • Ready to Ship</span>
+            </div>
+
+            <p class="text-xs text-neutral-600 leading-relaxed">${product.description}</p>
+
+            <!-- Color Selector -->
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-neutral-700 mb-2">
+                Color: <span id="modal-selected-color-label" class="text-brand-black">${selectedModalColor}</span>
+              </p>
+              <div class="flex items-center gap-2.5">
+                ${product.colors.map((c, idx) => `
+                  <button 
+                    type="button"
+                    onclick="selectModalColor('${c.name}', this)"
+                    class="modal-color-btn px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-2 transition-all ${idx === 0 ? 'border-brand-black bg-brand-surface ring-1 ring-brand-black' : 'border-brand-border hover:border-neutral-400'}"
+                  >
+                    <span class="w-3.5 h-3.5 rounded-full border border-neutral-300" style="background-color: ${c.hex}"></span>
+                    <span>${c.name}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Interactive EU/BD Size Selector + Collapsible Size Chart -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-neutral-700">
+                  Select Size (EU / BD): <span id="modal-selected-size-label" class="text-brand-crimson">${selectedModalSize}</span>
+                </p>
+                <button type="button" onclick="toggleModalSizeChart()" class="text-xs font-bold text-brand-black underline hover:text-brand-crimson flex items-center gap-1">
+                  <i class="fa-solid fa-ruler-horizontal"></i>
+                  <span>Size Chart (CM/In)</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-6 gap-2">
+                ${product.sizes.map(sz => `
+                  <button 
+                    type="button"
+                    onclick="selectModalSize(${sz}, this)"
+                    class="modal-size-btn py-2.5 rounded-lg border text-xs font-extrabold tabular-nums transition-all ${
+                      sz === selectedModalSize 
+                        ? 'border-brand-black bg-brand-black text-white' 
+                        : 'border-brand-border bg-white text-brand-black hover:border-brand-black'
+                    }"
+                  >
+                    ${sz}
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Collapsible Size Chart Table -->
+              <div id="modal-size-chart" class="hidden mt-3 bg-brand-surface border border-brand-border rounded-xl p-3 text-[11px]">
+                <p class="font-bold uppercase tracking-wider text-brand-black mb-1.5">Bangladesh Standard Footwear Measurement</p>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-neutral-300 text-neutral-500">
+                        <th class="py-1">EU / BD</th>
+                        <th class="py-1">UK</th>
+                        <th class="py-1">Foot Length (CM)</th>
+                        <th class="py-1">Inches</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-neutral-200 font-medium tabular-nums">
+                      <tr><td class="py-1 font-bold">38</td><td>5</td><td>24.1 cm</td><td>9.5"</td></tr>
+                      <tr><td class="py-1 font-bold">39</td><td>6</td><td>24.8 cm</td><td>9.75"</td></tr>
+                      <tr><td class="py-1 font-bold">40</td><td>6.5</td><td>25.4 cm</td><td>10.0"</td></tr>
+                      <tr><td class="py-1 font-bold">41</td><td>7.5</td><td>26.0 cm</td><td>10.25"</td></tr>
+                      <tr><td class="py-1 font-bold">42</td><td>8</td><td>26.7 cm</td><td>10.5"</td></tr>
+                      <tr><td class="py-1 font-bold">43</td><td>9</td><td>27.3 cm</td><td>10.75"</td></tr>
+                      <tr><td class="py-1 font-bold">44</td><td>9.5</td><td>27.9 cm</td><td>11.0"</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add to Bag & Buy Now Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-brand-border">
+            <button 
+              type="button"
+              onclick="addToCartFromModal(false)" 
+              class="bg-brand-black hover:bg-neutral-800 text-white font-display font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-colors flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>Add to Bag</span>
+            </button>
+            <button 
+              type="button"
+              onclick="addToCartFromModal(true)" 
+              class="bg-brand-crimson hover:bg-brand-crimsonDark text-white font-display font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-colors shadow-md flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-bolt"></i>
+              <span>Buy Now</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      openModal('product-modal');
+    }
+
+    function selectModalSize(size, btnEl) {
+      selectedModalSize = size;
+      document.getElementById('modal-selected-size-label').textContent = size;
+      document.querySelectorAll('.modal-size-btn').forEach(b => {
+        b.className = 'modal-size-btn py-2.5 rounded-lg border text-xs font-extrabold tabular-nums transition-all border-brand-border bg-white text-brand-black hover:border-brand-black';
+      });
+      btnEl.className = 'modal-size-btn py-2.5 rounded-lg border text-xs font-extrabold tabular-nums transition-all border-brand-black bg-brand-black text-white';
+    }
+
+    function selectModalColor(colorName, btnEl) {
+      selectedModalColor = colorName;
+      document.getElementById('modal-selected-color-label').textContent = colorName;
+      document.querySelectorAll('.modal-color-btn').forEach(b => {
+        b.className = 'modal-color-btn px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-2 transition-all border-brand-border hover:border-neutral-400';
+      });
+      btnEl.className = 'modal-color-btn px-3 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-2 transition-all border-brand-black bg-brand-surface ring-1 ring-brand-black';
+    }
+
+    function toggleModalSizeChart() {
+      const chart = document.getElementById('modal-size-chart');
+      if (chart) chart.classList.toggle('hidden');
+    }
+
+    function openSizeGuideDirect() {
+      openProductModal('cj-01');
+      setTimeout(() => {
+        const chart = document.getElementById('modal-size-chart');
+        if (chart) chart.classList.remove('hidden');
+      }, 60);
+    }
+
+    // =========================================================================
+    // 7. SHOPPING BAG, PROMO CODE ("CHIRA10") & WISHLIST
+    // =========================================================================
+    function addToCartFromModal(buyNowDirect) {
+      if (!activeModalProduct) return;
+
+      const existingIndex = state.cart.findIndex(
+        item => item.productId === activeModalProduct.id && item.size === selectedModalSize && item.color === selectedModalColor
+      );
+
+      if (existingIndex > -1) {
+        state.cart[existingIndex].qty += 1;
+      } else {
+        state.cart.push({
+          productId: activeModalProduct.id,
+          size: selectedModalSize,
+          color: selectedModalColor,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      closeModal('product-modal');
+
+      if (buyNowDirect) {
+        openCheckoutModal();
+      } else {
+        showToast(`Added ${activeModalProduct.name} (Size ${selectedModalSize}) to your bag!`);
+        openDrawer('cart-drawer');
+      }
+    }
+
+    function updateCartItemQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      updateCartUI();
+      showToast('Item removed from shopping bag.');
+    }
+
+    function applyPromoCode() {
+      const input = document.getElementById('promo-input');
+      const statusMsg = document.getElementById('promo-status-msg');
+      const code = input.value.trim().toUpperCase();
+
+      statusMsg.classList.remove('hidden');
+      if (code === 'CHIRA10') {
+        state.promoApplied = true;
+        statusMsg.textContent = 'Promo code "CHIRA10" applied! You saved 10%.';
+        statusMsg.className = 'text-[11px] font-bold mt-1 text-emerald-700';
+        showToast('Promo CHIRA10 applied — 10% Instant Discount!');
+        updateCartUI();
+      } else {
+        state.promoApplied = false;
+        statusMsg.textContent = 'Invalid promo code. Try "CHIRA10" for 10% off.';
+        statusMsg.className = 'text-[11px] font-bold mt-1 text-brand-crimson';
+        updateCartUI();
+      }
+    }
+
+    function calculateCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => {
+        const prod = PRODUCTS.find(p => p.id === item.productId);
+        return sum + (prod ? prod.price * item.qty : 0);
+      }, 0);
+
+      const discount = state.promoApplied ? Math.round(subtotal * 0.10) : 0;
+      const afterDiscount = subtotal - discount;
+      const qualifiesFreeDelivery = afterDiscount >= 2500;
+
+      return { subtotal, discount, afterDiscount, qualifiesFreeDelivery };
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('drawer-cart-count').textContent = totalItems;
+
+      const { subtotal, discount, afterDiscount, qualifiesFreeDelivery } = calculateCartTotals();
+
+      // Free Delivery Progress Bar (Threshold ৳2,500)
+      const threshold = 2500;
+      const progressPct = Math.min(100, Math.round((afterDiscount / threshold) * 100));
+      document.getElementById('free-delivery-bar').style.width = `${progressPct}%`;
+
+      const freeMsgEl = document.getElementById('free-delivery-msg');
+      if (afterDiscount === 0) {
+        freeMsgEl.innerHTML = `Add <span class="text-brand-crimson font-bold">৳2,500</span> more to unlock <span class="font-bold">FREE Nationwide Delivery!</span>`;
+      } else if (qualifiesFreeDelivery) {
+        freeMsgEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Congrats! You unlocked <span class="text-emerald-700 font-bold">FREE Nationwide Delivery!</span>`;
+      } else {
+        const remaining = threshold - afterDiscount;
+        freeMsgEl.innerHTML = `Add <span class="text-brand-crimson font-bold">${formatBDT(remaining)}</span> more to unlock <span class="font-bold">FREE Nationwide Delivery!</span>`;
+      }
+
+      // Render Cart Items
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-footer');
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-brand-surface text-neutral-400 flex items-center justify-center text-2xl mb-3">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <h4 class="font-display font-bold text-base text-brand-black">Your Bag Is Empty</h4>
+            <p class="text-xs text-neutral-500 mt-1 max-w-xs">Explore our rugged sneakers, TALI leather formals, and monsoon slides.</p>
+            <button onclick="closeDrawer('cart-drawer')" class="mt-5 bg-brand-black text-white text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-lg">
+              Start Shopping
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = state.cart.map((item, idx) => {
+        const prod = PRODUCTS.find(p => p.id === item.productId);
+        if (!prod) return '';
+        return `
+          <div class="flex gap-3.5 bg-white border border-brand-border rounded-xl p-3">
+            <img 
+              src="${prod.image}" 
+              onerror="this.src='https://placehold.co/150x150/F7F7F7/111111?text=CHIRA'"
+              alt="${prod.name}" 
+              class="w-20 h-20 rounded-lg object-cover bg-brand-surface shrink-0"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="font-display font-bold text-xs sm:text-sm text-brand-black truncate">${prod.name}</h4>
+                <button onclick="removeCartItem(${idx})" class="text-neutral-400 hover:text-brand-crimson text-xs" title="Remove">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+              <p class="text-[11px] text-neutral-500 mt-0.5">Size: <span class="font-bold text-brand-black">${item.size}</span> • ${item.color}</p>
+              <div class="flex items-center justify-between mt-2.5">
+                <span class="font-display font-extrabold text-sm text-brand-black tabular-nums">${formatBDT(prod.price * item.qty)}</span>
+                <div class="flex items-center border border-brand-border rounded-lg overflow-hidden">
+                  <button onclick="updateCartItemQty(${idx}, -1)" class="w-7 h-7 bg-brand-surface hover:bg-neutral-200 text-xs font-bold">-</button>
+                  <span class="w-7 text-center text-xs font-bold tabular-nums">${item.qty}</span>
+                  <button onclick="updateCartItemQty(${idx}, 1)" class="w-7 h-7 bg-brand-surface hover:bg-neutral-200 text-xs font-bold">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-subtotal').textContent = formatBDT(subtotal);
+      const discountRow = document.getElementById('cart-discount-row');
+      if (state.promoApplied && discount > 0) {
+        discountRow.classList.remove('hidden');
+        discountRow.classList.add('flex');
+        document.getElementById('cart-discount-amount').textContent = '-' + formatBDT(discount);
+      } else {
+        discountRow.classList.add('hidden');
+        discountRow.classList.remove('flex');
+      }
+
+      document.getElementById('cart-delivery-est').textContent = qualifiesFreeDelivery ? 'FREE (৳0)' : '৳70 – ৳130';
+      document.getElementById('cart-total').textContent = formatBDT(afterDiscount);
+    }
+
+    // Wishlist Logic
+    function toggleWishlist(productId) {
+      const idx = state.wishlist.indexOf(productId);
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (idx > -1) {
+        state.wishlist.splice(idx, 1);
+        showToast(`Removed ${prod ? prod.name : 'item'} from Wishlist`);
+      } else {
+        state.wishlist.push(productId);
+        showToast(`Saved ${prod ? prod.name : 'item'} to Wishlist!`);
+      }
+      updateWishlistUI();
+      renderProducts();
+    }
+
+    function updateWishlistUI() {
+      document.getElementById('wishlist-badge').textContent = state.wishlist.length;
+      const container = document.getElementById('wishlist-items-container');
+
+      if (state.wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-brand-surface text-neutral-400 flex items-center justify-center text-2xl mb-3">
+              <i class="fa-regular fa-heart"></i>
+            </div>
+            <h4 class="font-display font-bold text-base text-brand-black">No Saved Pairs Yet</h4>
+            <p class="text-xs text-neutral-500 mt-1 max-w-xs">Tap the heart icon on any shoe card to save it for later.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.wishlist.map(id => {
+        const prod = PRODUCTS.find(p => p.id === id);
+        if (!prod) return '';
+        return `
+          <div class="flex gap-3.5 bg-white border border-brand-border rounded-xl p-3">
+            <img src="${prod.image}" onerror="this.src='https://placehold.co/150x150/F7F7F7/111111?text=CHIRA'" alt="${prod.name}" class="w-20 h-20 rounded-lg object-cover bg-brand-surface shrink-0" />
+            <div class="flex-1 min-w-0 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-display font-bold text-xs sm:text-sm text-brand-black truncate">${prod.name}</h4>
+                  <button onclick="toggleWishlist('${prod.id}')" class="text-neutral-400 hover:text-brand-crimson text-xs">
+                    <i class="fa-solid fa-xmark"></i>
+                  </button>
+                </div>
+                <p class="font-display font-extrabold text-sm text-brand-crimson mt-1 tabular-nums">${formatBDT(prod.price)}</p>
+              </div>
+              <button onclick="closeDrawer('wishlist-drawer'); openProductModal('${prod.id}')" class="mt-2 bg-brand-black hover:bg-brand-crimson text-white text-[11px] font-bold uppercase tracking-wider py-1.5 px-3 rounded-lg transition-colors w-fit">
+                Select Size &amp; Buy
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. BANGLADESHI CHECKOUT & ORDER RECEIPT
+    // =========================================================================
+    function openCheckoutModal() {
+      if (state.cart.length === 0) {
+        showToast('Your shopping bag is empty!');
+        return;
+      }
+      closeDrawer('cart-drawer');
+      document.getElementById('checkout-form').classList.remove('hidden');
+      document.getElementById('order-receipt-view').classList.add('hidden');
+      recalculateCheckoutTotals();
+      openModal('checkout-modal');
+    }
+
+    function recalculateCheckoutTotals() {
+      const { subtotal, discount, afterDiscount, qualifiesFreeDelivery } = calculateCartTotals();
+      const zoneInput = document.querySelector('input[name="delivery-zone"]:checked');
+      const zone = zoneInput ? zoneInput.value : 'dhaka';
+
+      const baseFee = zone === 'dhaka' ? 70 : 130;
+      const finalDeliveryFee = qualifiesFreeDelivery ? 0 : baseFee;
+      const grandTotal = afterDiscount + finalDeliveryFee;
+
+      document.getElementById('dhaka-fee-label').textContent = qualifiesFreeDelivery ? 'FREE' : '৳70';
+      document.getElementById('outside-fee-label').textContent = qualifiesFreeDelivery ? 'FREE' : '৳130';
+
+      document.getElementById('chk-subtotal').textContent = formatBDT(subtotal);
+      const chkDiscRow = document.getElementById('chk-discount-row');
+      if (state.promoApplied && discount > 0) {
+        chkDiscRow.classList.remove('hidden');
+        chkDiscRow.classList.add('flex');
+        document.getElementById('chk-discount').textContent = '-' + formatBDT(discount);
+      } else {
+        chkDiscRow.classList.add('hidden');
+        chkDiscRow.classList.remove('flex');
+      }
+
+      document.getElementById('chk-delivery').textContent = finalDeliveryFee === 0 ? 'FREE (৳0)' : formatBDT(finalDeliveryFee);
+      document.getElementById('chk-total').textContent = formatBDT(grandTotal);
+
+      return { grandTotal, finalDeliveryFee, zone };
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+      const payment = document.querySelector('input[name="payment-method"]:checked').value;
+      const { grandTotal, zone } = recalculateCheckoutTotals();
+
+      // Generate realistic Chira Juta Order ID
+      const randomNum = Math.floor(100 + Math.random() * 899);
+      const newOrderId = `CJ-2026-${randomNum}`;
+
+      state.orders[newOrderId] = {
+        id: newOrderId,
+        customer: `${name} (+880${phone})`,
+        date: 'Dec 13, 2026 (Just Now)',
+        status: 'Order Confirmed & Packing',
+        payment: payment,
+        total: grandTotal,
+        steps: [
+          { title: 'Order Placed & Verified', time: 'Today, Just Now', done: true },
+          { title: 'Packing at Banani Fulfillment Center', time: 'In Progress', done: true },
+          { title: `Dispatched via Courier (${zone === 'dhaka' ? 'Inside Dhaka' : 'Nationwide'})`, time: 'Pending Dispatch', done: false },
+          { title: 'Delivered to Doorstep', time: zone === 'dhaka' ? 'Within 24–48 Hours' : 'Within 2–4 Days', done: false }
+        ]
+      };
+
+      state.lastCreatedOrderId = newOrderId;
+
+      // Populate Receipt
+      document.getElementById('receipt-order-id').textContent = newOrderId;
+      document.getElementById('receipt-name').textContent = `${name} (${address.slice(0, 28)}...)`;
+      document.getElementById('receipt-payment').textContent = payment;
+      document.getElementById('receipt-total').textContent = formatBDT(grandTotal);
+
+      // Clear Cart
+      state.cart = [];
+      state.promoApplied = false;
+      updateCartUI();
+
+      // Switch View to Receipt
+      document.getElementById('checkout-form').classList.add('hidden');
+      document.getElementById('order-receipt-view').classList.remove('hidden');
+      showToast(`Order ${newOrderId} placed successfully!`);
+    }
+
+    function copyOrderId() {
+      const orderId = document.getElementById('receipt-order-id').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = orderId;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Copied Order ID: ${orderId}`);
+    }
+
+    function trackNewlyCreatedOrder() {
+      closeModal('checkout-modal');
+      document.getElementById('track-order-input').value = state.lastCreatedOrderId;
+      lookupOrderTracking();
+      openModal('track-order-modal');
+    }
+
+    // =========================================================================
+    // 9. INTERACTIVE TRACK ORDER LOOKUP
+    // =========================================================================
+    function lookupOrderTracking() {
+      const rawId = document.getElementById('track-order-input').value.trim().toUpperCase();
+      const box = document.getElementById('tracking-result-box');
+      const order = state.orders[rawId];
+
+      if (!order) {
+        box.innerHTML = `
+          <div class="text-center py-4">
+            <i class="fa-solid fa-circle-exclamation text-brand-crimson text-2xl mb-2"></i>
+            <p class="text-xs font-bold text-brand-black">Order ID "${rawId}" not found.</p>
+            <p class="text-[11px] text-neutral-500 mt-1">Please check your SMS receipt or try demo ID <strong>CJ-2026-884</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-brand-crimson">${order.id}</span>
+            <h4 class="font-display font-bold text-sm text-brand-black">${order.status}</h4>
+          </div>
+          <span class="font-display font-extrabold text-sm text-brand-black tabular-nums">${formatBDT(order.total)}</span>
+        </div>
+        <div class="text-[11px] text-neutral-600 flex justify-between">
+          <span><strong>Customer:</strong> ${order.customer}</span>
+          <span><strong>Pay:</strong> ${order.payment}</span>
+        </div>
+        <div class="space-y-3 pt-2">
+          ${order.steps.map(st => `
+            <div class="flex items-start gap-3">
+              <div class="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0 ${st.done ? 'bg-emerald-600 text-white' : 'bg-neutral-300 text-white'}">
+                <i class="fa-solid ${st.done ? 'fa-check text-[9px]' : 'fa-clock text-[9px]'}"></i>
+              </div>
+              <div class="flex-1">
+                <p class="text-xs font-bold ${st.done ? 'text-brand-black' : 'text-neutral-500'}">${st.title}</p>
+                <p class="text-[11px] text-neutral-400">${st.time}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. MODAL, DRAWER, NEWSLETTER & TOAST HELPERS
+    // =========================================================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openDrawer(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Close modals/drawers on backdrop click
+    ['product-modal', 'checkout-modal', 'store-locator-modal', 'track-order-modal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeModal(id);
+        });
+      }
+    });
+
+    ['cart-drawer', 'wishlist-drawer'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', (e) => {
+          if (e.target === el) closeDrawer(id);
+        });
+      }
+    });
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      if (input.value) {
+        showToast('Welcome to The Chira Club! Use code CHIRA10 at checkout.');
+        input.value = '';
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-brand-black text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border-l-4 border-brand-crimson flex items-center gap-2.5 animate-slide-up max-w-xs sm:max-w-sm';
+      toast.innerHTML = `
+        <i class="fa-solid fa-circle-check text-brand-crimson text-sm shrink-0"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
 </body>
 </html>
